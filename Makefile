@@ -203,7 +203,7 @@ build: update_submodules checkout_defined_submodule_versions update_go_version b
 # version pins of README.md.
 update_go_version: ## Derive go.mod's module path, the hand-written self-imports and README.md's versions from ONDEWO_S2T_VERSION
 	perl -i -pe 's{^module\s+\S+}{module ${GO_MODULE_PATH}}' go.mod
-	perl -i -pe 's{"\Q${GO_MODULE_BASE_PATH}\E(/v\d+)?(?=[/"])}{"${GO_MODULE_PATH}}g' $$(find auth tests -name "*.go")
+	perl -i -pe 's{"\Q${GO_MODULE_BASE_PATH}\E(/v\d+)?(?=[/"])}{"${GO_MODULE_PATH}}g' $$(find auth client tests -name "*.go")
 	perl -i -pe 's{\Q${GO_MODULE_BASE_PATH}\E/v\d+(?=[/@\s])}{${GO_MODULE_PATH}}g; s{\@v\d+\.\d+\.\d+}{\@${GO_RELEASE_TAG}}g; s{`(v?)\d+\.\d+\.\d+`}{`$${1}${ONDEWO_S2T_VERSION}`}g' README.md
 
 build_compiler: ## Build the proto compiler docker image from the pinned submodule
@@ -302,7 +302,7 @@ check_go_module_path: ## Assert go.mod and every import agree with the /vN suffi
 # Second half of the same question, asked of the sources instead of the manifest: a self-import
 # spelled without the suffix (the shape `protoc-gen-go` bakes in when it is handed the wrong module
 # path) resolves to a DIFFERENT, unpublished module rather than to this one.
-	@offenders=`grep -rn "\"${GO_MODULE_BASE_PATH}" --include="*.go" ${STUBS_DIR} auth tests \
+	@offenders=`grep -rn "\"${GO_MODULE_BASE_PATH}" --include="*.go" ${STUBS_DIR} auth client tests \
 		| grep -v "\"${GO_MODULE_PATH}/" | grep -v "\"${GO_MODULE_PATH}\"" || true`; \
 	if [ -n "$$offenders" ]; then \
 		echo "$(RED)[ERROR]$(NC) these self-imports are not spelled ${GO_MODULE_PATH}/...:"; \
@@ -422,7 +422,7 @@ release: ## Automate the entire release process
 	git add go.mod
 	-git add go.sum
 # The hand-written packages carry the module path in their self-imports (update_go_version)
-	git add auth tests
+	git add auth client tests
 	git add ${ONDEWO_PROTO_COMPILER_DIR}
 	git add ${ONDEWO_API_DIR}
 	git status
