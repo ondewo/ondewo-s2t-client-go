@@ -163,7 +163,7 @@ func (InferenceBackend) EnumDescriptor() ([]byte, []int) {
 	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{1}
 }
 
-// <p>Latency tier to use for processing an OpenAI request. Affects cost and throughput.</p>
+// Latency tier to use for processing an OpenAI request. Affects cost and throughput.
 type ServiceTier int32
 
 const (
@@ -228,7 +228,7 @@ func (ServiceTier) EnumDescriptor() ([]byte, []int) {
 	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{2}
 }
 
-// <p>Verbosity level for the response output.</p>
+// Verbosity level for the response output.
 type Verbosity int32
 
 const (
@@ -285,7 +285,7 @@ func (Verbosity) EnumDescriptor() ([]byte, []int) {
 	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{3}
 }
 
-// <p>Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.</p>
+// Effort level for reasoning models (e.g., o1, o3). Controls the trade-off between speed and quality.
 type ReasoningEffort int32
 
 const (
@@ -346,7 +346,7 @@ func (ReasoningEffort) EnumDescriptor() ([]byte, []int) {
 	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{4}
 }
 
-// <p>VadMethod selects the model used to split the audio stream into utterances.</p>
+// VadMethod selects the model used to split the audio stream into utterances.
 type VadMethod int32
 
 const (
@@ -400,9 +400,7 @@ func (VadMethod) EnumDescriptor() ([]byte, []int) {
 	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{5}
 }
 
-// <p>TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a
-// newly detected utterance came from the main speaker of the call, so that speech from anyone
-// else (crosstalk, background speakers, barge-in) can be rejected.</p>
+// TsdMethod selects the model used for target-speaker detection (TSD): deciding whether a newly detected utterance came from the main speaker of the call, so that speech from anyone else (crosstalk, background speakers, barge-in) can be rejected.
 type TsdMethod int32
 
 const (
@@ -466,7 +464,170 @@ func (TsdMethod) EnumDescriptor() ([]byte, []int) {
 	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{6}
 }
 
-// <p>Who spoke the turn.</p>
+// What the server decided.
+type TurnDecision_Outcome int32
+
+const (
+	// Unspecified. Never sent.
+	TurnDecision_OUTCOME_UNSPECIFIED TurnDecision_Outcome = 0
+	// Not final: the turn detector judged the turn not finished. The utterance stays open until the caller speaks
+	// again or the silence reaches <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>.
+	TurnDecision_OUTCOME_NOT_FINISHED TurnDecision_Outcome = 1
+	// Not final: the turn detector gave no usable verdict (unreachable, too late or an unusable answer), which
+	// counts as not finished.
+	TurnDecision_OUTCOME_NO_VERDICT TurnDecision_Outcome = 2
+	// Not final: the text stops in the middle of a dictated value (a number, an IBAN, ...), so the turn counts as
+	// not finished without asking the turn detector.
+	TurnDecision_OUTCOME_DICTATION_GUARD TurnDecision_Outcome = 3
+	// Not final: the turn detector judged the turn finished, but with a probability inside a hold band, so the
+	// utterance is held for the band's silence before it is committed.
+	TurnDecision_OUTCOME_HOLD_UNCERTAIN TurnDecision_Outcome = 4
+	// Not final: the turn detector judged the turn finished, committed only after the minimum endpointing delay of
+	// silence.
+	TurnDecision_OUTCOME_HOLD_MIN_DELAY TurnDecision_Outcome = 5
+	// Final: the turn detector judged the turn finished.
+	TurnDecision_OUTCOME_FINISHED TurnDecision_Outcome = 6
+	// Final: a hold (<code>OUTCOME_HOLD_UNCERTAIN</code>, <code>OUTCOME_HOLD_MIN_DELAY</code>) ran out in silence.
+	TurnDecision_OUTCOME_HOLD_ELAPSED TurnDecision_Outcome = 7
+	// Final: after a turn kept open as not finished, the silence reached
+	// <code>TurnDetectionOptions.incomplete_max_silence_seconds</code>.
+	TurnDecision_OUTCOME_SILENCE_LIMIT TurnDecision_Outcome = 8
+	// Final: the voice activity detection found the end of speech (<code>min_duration_off</code> of silence) and no
+	// turn detector was asked: there is no turn detection on the stream (<code>turn_detector</code> is
+	// <code>TURN_DETECTOR_UNSPECIFIED</code>), or the audio after the last partial window was too short or too
+	// quiet to judge.
+	TurnDecision_OUTCOME_END_OF_SPEECH TurnDecision_Outcome = 9
+	// Final: the utterance reached the server's maximum utterance duration.
+	TurnDecision_OUTCOME_MAX_UTTERANCE_DURATION TurnDecision_Outcome = 10
+	// Final: the stream ended during the utterance.
+	TurnDecision_OUTCOME_END_OF_STREAM TurnDecision_Outcome = 11
+)
+
+// Enum value maps for TurnDecision_Outcome.
+var (
+	TurnDecision_Outcome_name = map[int32]string{
+		0:  "OUTCOME_UNSPECIFIED",
+		1:  "OUTCOME_NOT_FINISHED",
+		2:  "OUTCOME_NO_VERDICT",
+		3:  "OUTCOME_DICTATION_GUARD",
+		4:  "OUTCOME_HOLD_UNCERTAIN",
+		5:  "OUTCOME_HOLD_MIN_DELAY",
+		6:  "OUTCOME_FINISHED",
+		7:  "OUTCOME_HOLD_ELAPSED",
+		8:  "OUTCOME_SILENCE_LIMIT",
+		9:  "OUTCOME_END_OF_SPEECH",
+		10: "OUTCOME_MAX_UTTERANCE_DURATION",
+		11: "OUTCOME_END_OF_STREAM",
+	}
+	TurnDecision_Outcome_value = map[string]int32{
+		"OUTCOME_UNSPECIFIED":            0,
+		"OUTCOME_NOT_FINISHED":           1,
+		"OUTCOME_NO_VERDICT":             2,
+		"OUTCOME_DICTATION_GUARD":        3,
+		"OUTCOME_HOLD_UNCERTAIN":         4,
+		"OUTCOME_HOLD_MIN_DELAY":         5,
+		"OUTCOME_FINISHED":               6,
+		"OUTCOME_HOLD_ELAPSED":           7,
+		"OUTCOME_SILENCE_LIMIT":          8,
+		"OUTCOME_END_OF_SPEECH":          9,
+		"OUTCOME_MAX_UTTERANCE_DURATION": 10,
+		"OUTCOME_END_OF_STREAM":          11,
+	}
+)
+
+func (x TurnDecision_Outcome) Enum() *TurnDecision_Outcome {
+	p := new(TurnDecision_Outcome)
+	*p = x
+	return p
+}
+
+func (x TurnDecision_Outcome) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TurnDecision_Outcome) Descriptor() protoreflect.EnumDescriptor {
+	return file_ondewo_s2t_speech_to_text_proto_enumTypes[7].Descriptor()
+}
+
+func (TurnDecision_Outcome) Type() protoreflect.EnumType {
+	return &file_ondewo_s2t_speech_to_text_proto_enumTypes[7]
+}
+
+func (x TurnDecision_Outcome) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TurnDecision_Outcome.Descriptor instead.
+func (TurnDecision_Outcome) EnumDescriptor() ([]byte, []int) {
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{15, 0}
+}
+
+// The turn detector of the stream (the variant of <code>TurnDetectionOptions.oneof_turn_detector</code> in use).
+type TurnDecision_TurnDetector int32
+
+const (
+	// No turn detection on this stream.
+	TurnDecision_TURN_DETECTOR_UNSPECIFIED TurnDecision_TurnDetector = 0
+	// <code>TurnDetectionOptions.turn_detection_chat_llm_options</code>
+	TurnDecision_TURN_DETECTOR_CHAT_LLM TurnDecision_TurnDetector = 1
+	// <code>TurnDetectionOptions.turn_detection_end_of_utterance_llm_options</code>
+	TurnDecision_TURN_DETECTOR_END_OF_UTTERANCE_LLM TurnDecision_TurnDetector = 2
+	// <code>TurnDetectionOptions.turn_detection_ondewo_de_options</code>
+	TurnDecision_TURN_DETECTOR_ONDEWO_DE TurnDecision_TurnDetector = 3
+	// <code>TurnDetectionOptions.turn_detection_ondewo_de_fusion_options</code>
+	TurnDecision_TURN_DETECTOR_ONDEWO_DE_FUSION TurnDecision_TurnDetector = 4
+	// <code>TurnDetectionOptions.turn_detection_pipecat_smart_turn_options</code>
+	TurnDecision_TURN_DETECTOR_PIPECAT_SMART_TURN TurnDecision_TurnDetector = 5
+)
+
+// Enum value maps for TurnDecision_TurnDetector.
+var (
+	TurnDecision_TurnDetector_name = map[int32]string{
+		0: "TURN_DETECTOR_UNSPECIFIED",
+		1: "TURN_DETECTOR_CHAT_LLM",
+		2: "TURN_DETECTOR_END_OF_UTTERANCE_LLM",
+		3: "TURN_DETECTOR_ONDEWO_DE",
+		4: "TURN_DETECTOR_ONDEWO_DE_FUSION",
+		5: "TURN_DETECTOR_PIPECAT_SMART_TURN",
+	}
+	TurnDecision_TurnDetector_value = map[string]int32{
+		"TURN_DETECTOR_UNSPECIFIED":          0,
+		"TURN_DETECTOR_CHAT_LLM":             1,
+		"TURN_DETECTOR_END_OF_UTTERANCE_LLM": 2,
+		"TURN_DETECTOR_ONDEWO_DE":            3,
+		"TURN_DETECTOR_ONDEWO_DE_FUSION":     4,
+		"TURN_DETECTOR_PIPECAT_SMART_TURN":   5,
+	}
+)
+
+func (x TurnDecision_TurnDetector) Enum() *TurnDecision_TurnDetector {
+	p := new(TurnDecision_TurnDetector)
+	*p = x
+	return p
+}
+
+func (x TurnDecision_TurnDetector) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TurnDecision_TurnDetector) Descriptor() protoreflect.EnumDescriptor {
+	return file_ondewo_s2t_speech_to_text_proto_enumTypes[8].Descriptor()
+}
+
+func (TurnDecision_TurnDetector) Type() protoreflect.EnumType {
+	return &file_ondewo_s2t_speech_to_text_proto_enumTypes[8]
+}
+
+func (x TurnDecision_TurnDetector) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TurnDecision_TurnDetector.Descriptor instead.
+func (TurnDecision_TurnDetector) EnumDescriptor() ([]byte, []int) {
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{15, 1}
+}
+
+// Who spoke the turn.
 type TurnDetectionContextTurn_Role int32
 
 const (
@@ -504,11 +665,11 @@ func (x TurnDetectionContextTurn_Role) String() string {
 }
 
 func (TurnDetectionContextTurn_Role) Descriptor() protoreflect.EnumDescriptor {
-	return file_ondewo_s2t_speech_to_text_proto_enumTypes[7].Descriptor()
+	return file_ondewo_s2t_speech_to_text_proto_enumTypes[9].Descriptor()
 }
 
 func (TurnDetectionContextTurn_Role) Type() protoreflect.EnumType {
-	return &file_ondewo_s2t_speech_to_text_proto_enumTypes[7]
+	return &file_ondewo_s2t_speech_to_text_proto_enumTypes[9]
 }
 
 func (x TurnDetectionContextTurn_Role) Number() protoreflect.EnumNumber {
@@ -517,10 +678,10 @@ func (x TurnDetectionContextTurn_Role) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TurnDetectionContextTurn_Role.Descriptor instead.
 func (TurnDetectionContextTurn_Role) EnumDescriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{50, 0}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{51, 0}
 }
 
-// <p>Configuration for a request to transcribe audio</p>
+// Configuration for a request to transcribe audio
 type TranscribeRequestConfig struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. id of the pipeline (model setup) that will generate audio
@@ -809,7 +970,7 @@ type TranscribeRequestConfig_ReturnOptions struct {
 
 func (*TranscribeRequestConfig_ReturnOptions) isTranscribeRequestConfig_OneofReturnOptions() {}
 
-// <p>Configuration for cloud provider settings for Speech-to-Text (S2T).</p>
+// Configuration for cloud provider settings for Speech-to-Text (S2T).
 type S2TCloudProviderConfig struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Configuration for Amazon web service speech-to-text provider.
@@ -882,7 +1043,7 @@ func (x *S2TCloudProviderConfig) GetS2TCloudProviderConfigMicrosoft() *S2TCloudP
 	return nil
 }
 
-// <p>Configuration details specific to the Amazon web service speech-to-text provider.</p>
+// Configuration details specific to the Amazon web service speech-to-text provider.
 type S2TCloudProviderConfigAmazon struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Enables or disables <code>partial_results_stabilization</code> feature. More details at:
@@ -962,7 +1123,7 @@ func (x *S2TCloudProviderConfigAmazon) GetVocabularyName() string {
 	return ""
 }
 
-// <p>Configuration details specific to the Deepgram speech-to-text provider.</p>
+// Configuration details specific to the Deepgram speech-to-text provider.
 type S2TCloudProviderConfigDeepgram struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Enables or disables <code>punctuate</code> feature of Deepgram to add punctuations to the resulted transcript.
@@ -1050,7 +1211,7 @@ func (x *S2TCloudProviderConfigDeepgram) GetDictation() bool {
 	return false
 }
 
-// <p>Configuration details specific to the Google speech-to-text provider.</p>
+// Configuration details specific to the Google speech-to-text provider.
 type S2TCloudProviderConfigGoogle struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Enables or disables <code>automatic_punctuation</code> feature of Google s2t to add punctuations to the resulted
@@ -1138,7 +1299,7 @@ func (x *S2TCloudProviderConfigGoogle) GetMaxAlternatives() int32 {
 	return 0
 }
 
-// <p>Configuration details specific to the Microsoft Azure speech-to-text provider.</p>
+// Configuration details specific to the Microsoft Azure speech-to-text provider.
 type S2TCloudProviderConfigMicrosoft struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Enables or disables the Microsoft Azure fast transcription API. It is faster than SDK but is in
@@ -1196,7 +1357,7 @@ func (x *S2TCloudProviderConfigMicrosoft) GetUseDetailedOutputFormat() bool {
 	return false
 }
 
-// <p>Configuration of the return values of a transcribe request</p>
+// Configuration of the return values of a transcribe request
 type TranscriptionReturnOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// should server make response indicating that the beginning of the speech was detected
@@ -1223,8 +1384,15 @@ type TranscriptionReturnOptions struct {
 	// replaces every return option at once and must repeat this field, or the candidate stops for the rest of the
 	// stream. Defaults to false: no candidate is sent, exactly as before this field existed.
 	ReturnEndOfSpeechCandidate bool `protobuf:"varint,9,opt,name=return_end_of_speech_candidate,json=returnEndOfSpeechCandidate,proto3" json:"return_end_of_speech_candidate,omitempty"`
-	unknownFields              protoimpl.UnknownFields
-	sizeCache                  protoimpl.SizeCache
+	// Optional. Whether the server reports its turn decisions on a stream (see
+	// <code>TranscribeStreamResponse.turn_decision</code> for what is sent and when): why each utterance ended, and
+	// each verdict of the turn detector that kept an utterance open. Only used in TranscribeStream. Meant for
+	// diagnosis, e.g. a test console. Fixed per stream like <code>return_end_of_speech_candidate</code>: a later
+	// <code>return_options</code> block replaces every return option at once and must repeat this field. Defaults to
+	// false: no decision is sent, exactly as before this field existed.
+	ReturnTurnDecisions bool `protobuf:"varint,10,opt,name=return_turn_decisions,json=returnTurnDecisions,proto3" json:"return_turn_decisions,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *TranscriptionReturnOptions) Reset() {
@@ -1320,7 +1488,14 @@ func (x *TranscriptionReturnOptions) GetReturnEndOfSpeechCandidate() bool {
 	return false
 }
 
-// <p>Configuration of the options to detect utterances</p>
+func (x *TranscriptionReturnOptions) GetReturnTurnDecisions() bool {
+	if x != nil {
+		return x.ReturnTurnDecisions
+	}
+	return false
+}
+
+// Configuration of the options to detect utterances
 type UtteranceDetectionOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Whether or not to transcribe unfinished utterances.
@@ -1466,7 +1641,7 @@ type UtteranceDetectionOptions_TurnDetection struct {
 
 func (*UtteranceDetectionOptions_TurnDetection) isUtteranceDetectionOptions_OneofTurnDetection() {}
 
-// <p>Configuration of the post-processing options</p>
+// Configuration of the post-processing options
 type PostProcessingOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Whether to use spelling correction
@@ -1540,7 +1715,7 @@ func (x *PostProcessingOptions) GetLlmPostProcessing() bool {
 	return false
 }
 
-// <p>The transcription message</p>
+// The transcription message
 type Transcription struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The transcribed text
@@ -1614,7 +1789,7 @@ func (x *Transcription) GetAlternatives() []*TranscriptionAlternative {
 	return nil
 }
 
-// <p>The alternative transcription message</p>
+// The alternative transcription message
 type TranscriptionAlternative struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The alternative transcribed text
@@ -1679,7 +1854,7 @@ func (x *TranscriptionAlternative) GetWords() []*WordDetail {
 	return nil
 }
 
-// <p>WordDetail provides word-specific information for recognized words.</p>
+// WordDetail provides word-specific information for recognized words.
 type WordDetail struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The start time of the spoken word relative to the beginning of the audio.
@@ -1763,7 +1938,7 @@ func (x *WordDetail) GetWordAlternatives() []*WordAlternative {
 	return nil
 }
 
-// <p>The word alternative message</p>
+// The word alternative message
 type WordAlternative struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The recognized word corresponding to this set of information.
@@ -1818,7 +1993,7 @@ func (x *WordAlternative) GetConfidence() float32 {
 	return 0
 }
 
-// <p>Request to transcribe an audio stream</p>
+// Request to transcribe an audio stream
 type TranscribeStreamRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// wav file to transcribe
@@ -1891,7 +2066,7 @@ func (x *TranscribeStreamRequest) GetMuteAudio() bool {
 	return false
 }
 
-// <p>The response message of a stream transcription</p>
+// The response message of a stream transcription
 type TranscribeStreamResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of transcriptions with confidence level
@@ -1922,6 +2097,14 @@ type TranscribeStreamResponse struct {
 	// the utterance's final still follows, or the utterance continues if the caller resumes, and the final text may
 	// differ. Always false otherwise.
 	EndOfSpeechCandidate bool `protobuf:"varint,9,opt,name=end_of_speech_candidate,json=endOfSpeechCandidate,proto3" json:"end_of_speech_candidate,omitempty"`
+	// The server's decision about the caller's turn on this chunk. Sent only when the request set
+	// <code>TranscriptionReturnOptions.return_turn_decisions</code>: on every final, saying why the utterance ended,
+	// and on every chunk where the turn detector kept the utterance open (not finished, no verdict, the dictation
+	// guard, a hold), including each new verdict of a detector that is asked again while the utterance is held. With
+	// non-final results on it rides on the response the server sends for that chunk anyway; where the chunk would send
+	// nothing, one non-final response carries it with the text so far in <code>transcriptions</code>. Unset
+	// otherwise.
+	TurnDecision *TurnDecision `protobuf:"bytes,10,opt,name=turn_decision,json=turnDecision,proto3" json:"turn_decision,omitempty"`
 	// The configuration to override the default configuration
 	//
 	// Types that are valid to be assigned to OneofConfig:
@@ -2018,6 +2201,13 @@ func (x *TranscribeStreamResponse) GetEndOfSpeechCandidate() bool {
 	return false
 }
 
+func (x *TranscribeStreamResponse) GetTurnDecision() *TurnDecision {
+	if x != nil {
+		return x.TurnDecision
+	}
+	return nil
+}
+
 func (x *TranscribeStreamResponse) GetOneofConfig() isTranscribeStreamResponse_OneofConfig {
 	if x != nil {
 		return x.OneofConfig
@@ -2045,7 +2235,92 @@ type TranscribeStreamResponse_Config struct {
 
 func (*TranscribeStreamResponse_Config) isTranscribeStreamResponse_OneofConfig() {}
 
-// <p>A request to transcribe an audio file</p>
+// TurnDecision is what the server decided about the caller's turn on one chunk of a stream (see <code>TranscribeStreamResponse.turn_decision</code>): why an utterance ended, or why it was kept open.
+type TurnDecision struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// What the server decided.
+	Outcome TurnDecision_Outcome `protobuf:"varint,1,opt,name=outcome,proto3,enum=ondewo.s2t.TurnDecision_Outcome" json:"outcome,omitempty"`
+	// The turn detector of the stream, also on outcomes it did not decide (e.g. <code>OUTCOME_SILENCE_LIMIT</code>).
+	TurnDetector TurnDecision_TurnDetector `protobuf:"varint,2,opt,name=turn_detector,json=turnDetector,proto3,enum=ondewo.s2t.TurnDecision_TurnDetector" json:"turn_detector,omitempty"`
+	// The end-of-turn probability the turn detector gave on this chunk, 0 - 1. Unset when it gave none on this chunk:
+	// a chat LLM answers only yes or no, and <code>OUTCOME_NO_VERDICT</code>, <code>OUTCOME_DICTATION_GUARD</code> and
+	// a final the detector was not asked for carry none.
+	EndOfTurnProbability *float32 `protobuf:"fixed32,3,opt,name=end_of_turn_probability,json=endOfTurnProbability,proto3,oneof" json:"end_of_turn_probability,omitempty"`
+	// The threshold <code>end_of_turn_probability</code> was compared with. Set exactly when the probability is.
+	EndOfTurnProbabilityThreshold *float32 `protobuf:"fixed32,4,opt,name=end_of_turn_probability_threshold,json=endOfTurnProbabilityThreshold,proto3,oneof" json:"end_of_turn_probability_threshold,omitempty"`
+	// Seconds from the end of the caller's speech, as the voice activity detection placed it, to the end of this
+	// chunk. 0 while the caller is still speaking (e.g. <code>OUTCOME_MAX_UTTERANCE_DURATION</code>).
+	SilenceSeconds float32 `protobuf:"fixed32,5,opt,name=silence_seconds,json=silenceSeconds,proto3" json:"silence_seconds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *TurnDecision) Reset() {
+	*x = TurnDecision{}
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TurnDecision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TurnDecision) ProtoMessage() {}
+
+func (x *TurnDecision) ProtoReflect() protoreflect.Message {
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TurnDecision.ProtoReflect.Descriptor instead.
+func (*TurnDecision) Descriptor() ([]byte, []int) {
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *TurnDecision) GetOutcome() TurnDecision_Outcome {
+	if x != nil {
+		return x.Outcome
+	}
+	return TurnDecision_OUTCOME_UNSPECIFIED
+}
+
+func (x *TurnDecision) GetTurnDetector() TurnDecision_TurnDetector {
+	if x != nil {
+		return x.TurnDetector
+	}
+	return TurnDecision_TURN_DETECTOR_UNSPECIFIED
+}
+
+func (x *TurnDecision) GetEndOfTurnProbability() float32 {
+	if x != nil && x.EndOfTurnProbability != nil {
+		return *x.EndOfTurnProbability
+	}
+	return 0
+}
+
+func (x *TurnDecision) GetEndOfTurnProbabilityThreshold() float32 {
+	if x != nil && x.EndOfTurnProbabilityThreshold != nil {
+		return *x.EndOfTurnProbabilityThreshold
+	}
+	return 0
+}
+
+func (x *TurnDecision) GetSilenceSeconds() float32 {
+	if x != nil {
+		return x.SilenceSeconds
+	}
+	return 0
+}
+
+// A request to transcribe an audio file
 type TranscribeFileRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// wav file to transcribe
@@ -2058,7 +2333,7 @@ type TranscribeFileRequest struct {
 
 func (x *TranscribeFileRequest) Reset() {
 	*x = TranscribeFileRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[15]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2070,7 +2345,7 @@ func (x *TranscribeFileRequest) String() string {
 func (*TranscribeFileRequest) ProtoMessage() {}
 
 func (x *TranscribeFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[15]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2083,7 +2358,7 @@ func (x *TranscribeFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscribeFileRequest.ProtoReflect.Descriptor instead.
 func (*TranscribeFileRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{15}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *TranscribeFileRequest) GetAudioFile() []byte {
@@ -2100,7 +2375,7 @@ func (x *TranscribeFileRequest) GetConfig() *TranscribeRequestConfig {
 	return nil
 }
 
-// <p>The response message for a transcribe file request</p>
+// The response message for a transcribe file request
 type TranscribeFileResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of transcriptions with confidence level
@@ -2115,7 +2390,7 @@ type TranscribeFileResponse struct {
 
 func (x *TranscribeFileResponse) Reset() {
 	*x = TranscribeFileResponse{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[16]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2127,7 +2402,7 @@ func (x *TranscribeFileResponse) String() string {
 func (*TranscribeFileResponse) ProtoMessage() {}
 
 func (x *TranscribeFileResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[16]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2140,7 +2415,7 @@ func (x *TranscribeFileResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TranscribeFileResponse.ProtoReflect.Descriptor instead.
 func (*TranscribeFileResponse) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{16}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *TranscribeFileResponse) GetTranscriptions() []*Transcription {
@@ -2164,7 +2439,7 @@ func (x *TranscribeFileResponse) GetAudioUuid() string {
 	return ""
 }
 
-// <p>The pipeline id for a specific pipeline configuration</p>
+// The pipeline id for a specific pipeline configuration
 type S2TPipelineId struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// id of the model that will generate audio
@@ -2175,7 +2450,7 @@ type S2TPipelineId struct {
 
 func (x *S2TPipelineId) Reset() {
 	*x = S2TPipelineId{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[17]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2187,7 +2462,7 @@ func (x *S2TPipelineId) String() string {
 func (*S2TPipelineId) ProtoMessage() {}
 
 func (x *S2TPipelineId) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[17]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2200,7 +2475,7 @@ func (x *S2TPipelineId) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TPipelineId.ProtoReflect.Descriptor instead.
 func (*S2TPipelineId) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{17}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *S2TPipelineId) GetId() string {
@@ -2210,7 +2485,7 @@ func (x *S2TPipelineId) GetId() string {
 	return ""
 }
 
-// <p>Request to list all speech-to-text pipelines. Optionally also filter criteria can be set</p>
+// Request to list all speech-to-text pipelines. Optionally also filter criteria can be set
 type ListS2TPipelinesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Filter for languages
@@ -2228,7 +2503,7 @@ type ListS2TPipelinesRequest struct {
 
 func (x *ListS2TPipelinesRequest) Reset() {
 	*x = ListS2TPipelinesRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[18]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2240,7 +2515,7 @@ func (x *ListS2TPipelinesRequest) String() string {
 func (*ListS2TPipelinesRequest) ProtoMessage() {}
 
 func (x *ListS2TPipelinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[18]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2253,7 +2528,7 @@ func (x *ListS2TPipelinesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TPipelinesRequest.ProtoReflect.Descriptor instead.
 func (*ListS2TPipelinesRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{18}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ListS2TPipelinesRequest) GetLanguages() []string {
@@ -2284,7 +2559,7 @@ func (x *ListS2TPipelinesRequest) GetRegisteredOnly() bool {
 	return false
 }
 
-// <p>ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.</p>
+// ListS2tPipelinesResponse is used to return a list of all speech-to-text pipelines.
 type ListS2TPipelinesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// A list of <code>Speech2TextConfig</code> message instances containing the configuration of each pipeline.
@@ -2297,7 +2572,7 @@ type ListS2TPipelinesResponse struct {
 
 func (x *ListS2TPipelinesResponse) Reset() {
 	*x = ListS2TPipelinesResponse{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[19]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2309,7 +2584,7 @@ func (x *ListS2TPipelinesResponse) String() string {
 func (*ListS2TPipelinesResponse) ProtoMessage() {}
 
 func (x *ListS2TPipelinesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[19]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2322,7 +2597,7 @@ func (x *ListS2TPipelinesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TPipelinesResponse.ProtoReflect.Descriptor instead.
 func (*ListS2TPipelinesResponse) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{19}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListS2TPipelinesResponse) GetPipelineConfigs() []*Speech2TextConfig {
@@ -2332,7 +2607,7 @@ func (x *ListS2TPipelinesResponse) GetPipelineConfigs() []*Speech2TextConfig {
 	return nil
 }
 
-// <p>ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.</p>
+// ListS2tLanguagesRequest is used to request a list of available languages. Optionally, filters can be set.
 type ListS2TLanguagesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Filter for domains.  Example: [&quot;medical&quot;, &quot;finance&quot;]
@@ -2346,7 +2621,7 @@ type ListS2TLanguagesRequest struct {
 
 func (x *ListS2TLanguagesRequest) Reset() {
 	*x = ListS2TLanguagesRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[20]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2358,7 +2633,7 @@ func (x *ListS2TLanguagesRequest) String() string {
 func (*ListS2TLanguagesRequest) ProtoMessage() {}
 
 func (x *ListS2TLanguagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[20]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2371,7 +2646,7 @@ func (x *ListS2TLanguagesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TLanguagesRequest.ProtoReflect.Descriptor instead.
 func (*ListS2TLanguagesRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{20}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListS2TLanguagesRequest) GetDomains() []string {
@@ -2388,7 +2663,7 @@ func (x *ListS2TLanguagesRequest) GetPipelineOwners() []string {
 	return nil
 }
 
-// <p>Response message to list available languages</p>
+// Response message to list available languages
 type ListS2TLanguagesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// available languages
@@ -2399,7 +2674,7 @@ type ListS2TLanguagesResponse struct {
 
 func (x *ListS2TLanguagesResponse) Reset() {
 	*x = ListS2TLanguagesResponse{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[21]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2411,7 +2686,7 @@ func (x *ListS2TLanguagesResponse) String() string {
 func (*ListS2TLanguagesResponse) ProtoMessage() {}
 
 func (x *ListS2TLanguagesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[21]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2424,7 +2699,7 @@ func (x *ListS2TLanguagesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TLanguagesResponse.ProtoReflect.Descriptor instead.
 func (*ListS2TLanguagesResponse) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{21}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ListS2TLanguagesResponse) GetLanguages() []string {
@@ -2434,7 +2709,7 @@ func (x *ListS2TLanguagesResponse) GetLanguages() []string {
 	return nil
 }
 
-// <p>Request message to list available domains. Optionally also filters can be set.</p>
+// Request message to list available domains. Optionally also filters can be set.
 type ListS2TDomainsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Filter for languages
@@ -2447,7 +2722,7 @@ type ListS2TDomainsRequest struct {
 
 func (x *ListS2TDomainsRequest) Reset() {
 	*x = ListS2TDomainsRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[22]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2459,7 +2734,7 @@ func (x *ListS2TDomainsRequest) String() string {
 func (*ListS2TDomainsRequest) ProtoMessage() {}
 
 func (x *ListS2TDomainsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[22]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2472,7 +2747,7 @@ func (x *ListS2TDomainsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TDomainsRequest.ProtoReflect.Descriptor instead.
 func (*ListS2TDomainsRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{22}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ListS2TDomainsRequest) GetLanguages() []string {
@@ -2489,7 +2764,7 @@ func (x *ListS2TDomainsRequest) GetPipelineOwners() []string {
 	return nil
 }
 
-// <p>Response message to list available domains</p>
+// Response message to list available domains
 type ListS2TDomainsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// domains available. Example: [&quot;medical&quot;, &quot;finance&quot;]
@@ -2500,7 +2775,7 @@ type ListS2TDomainsResponse struct {
 
 func (x *ListS2TDomainsResponse) Reset() {
 	*x = ListS2TDomainsResponse{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[23]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2512,7 +2787,7 @@ func (x *ListS2TDomainsResponse) String() string {
 func (*ListS2TDomainsResponse) ProtoMessage() {}
 
 func (x *ListS2TDomainsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[23]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2525,7 +2800,7 @@ func (x *ListS2TDomainsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TDomainsResponse.ProtoReflect.Descriptor instead.
 func (*ListS2TDomainsResponse) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{23}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *ListS2TDomainsResponse) GetDomains() []string {
@@ -2535,7 +2810,7 @@ func (x *ListS2TDomainsResponse) GetDomains() []string {
 	return nil
 }
 
-// <p>S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.</p>
+// S2tGetServiceInfoResponse is used to return version information about the speech-to-text service.
 type S2TGetServiceInfoResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Version number based on semantic versioning, e.g. &quot;4.2.0&quot;.
@@ -2546,7 +2821,7 @@ type S2TGetServiceInfoResponse struct {
 
 func (x *S2TGetServiceInfoResponse) Reset() {
 	*x = S2TGetServiceInfoResponse{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[24]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2558,7 +2833,7 @@ func (x *S2TGetServiceInfoResponse) String() string {
 func (*S2TGetServiceInfoResponse) ProtoMessage() {}
 
 func (x *S2TGetServiceInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[24]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2571,7 +2846,7 @@ func (x *S2TGetServiceInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TGetServiceInfoResponse.ProtoReflect.Descriptor instead.
 func (*S2TGetServiceInfoResponse) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{24}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *S2TGetServiceInfoResponse) GetVersion() string {
@@ -2581,7 +2856,7 @@ func (x *S2TGetServiceInfoResponse) GetVersion() string {
 	return ""
 }
 
-// <p>Speech2TextConfig is a configuration message for the speech-to-text pipeline</p>
+// Speech2TextConfig is a configuration message for the speech-to-text pipeline
 type Speech2TextConfig struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Unique identifier for the configuration.
@@ -2606,7 +2881,7 @@ type Speech2TextConfig struct {
 
 func (x *Speech2TextConfig) Reset() {
 	*x = Speech2TextConfig{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[25]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2618,7 +2893,7 @@ func (x *Speech2TextConfig) String() string {
 func (*Speech2TextConfig) ProtoMessage() {}
 
 func (x *Speech2TextConfig) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[25]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2631,7 +2906,7 @@ func (x *Speech2TextConfig) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Speech2TextConfig.ProtoReflect.Descriptor instead.
 func (*Speech2TextConfig) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{25}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *Speech2TextConfig) GetId() string {
@@ -2690,7 +2965,7 @@ func (x *Speech2TextConfig) GetLogging() *Logging {
 	return nil
 }
 
-// <p>S2tDescription contains descriptive information about the speech-to-text pipeline.</p>
+// S2tDescription contains descriptive information about the speech-to-text pipeline.
 type S2TDescription struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Language of the speech-to-text system.
@@ -2707,7 +2982,7 @@ type S2TDescription struct {
 
 func (x *S2TDescription) Reset() {
 	*x = S2TDescription{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[26]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2719,7 +2994,7 @@ func (x *S2TDescription) String() string {
 func (*S2TDescription) ProtoMessage() {}
 
 func (x *S2TDescription) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[26]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2732,7 +3007,7 @@ func (x *S2TDescription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TDescription.ProtoReflect.Descriptor instead.
 func (*S2TDescription) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{26}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *S2TDescription) GetLanguage() string {
@@ -2763,7 +3038,7 @@ func (x *S2TDescription) GetComments() string {
 	return ""
 }
 
-// <p>S2tInference contains information about inference models used in the speech-to-text pipeline.</p>
+// S2tInference contains information about inference models used in the speech-to-text pipeline.
 type S2TInference struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Configuration for the acoustic models.
@@ -2778,7 +3053,7 @@ type S2TInference struct {
 
 func (x *S2TInference) Reset() {
 	*x = S2TInference{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[27]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2790,7 +3065,7 @@ func (x *S2TInference) String() string {
 func (*S2TInference) ProtoMessage() {}
 
 func (x *S2TInference) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[27]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2803,7 +3078,7 @@ func (x *S2TInference) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TInference.ProtoReflect.Descriptor instead.
 func (*S2TInference) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{27}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *S2TInference) GetAcousticModels() *AcousticModels {
@@ -2827,7 +3102,7 @@ func (x *S2TInference) GetInferenceBackend() InferenceBackend {
 	return InferenceBackend_INFERENCE_BACKEND_UNKNOWN
 }
 
-// <p>AcousticModels contains information about different types of acoustic models.</p>
+// AcousticModels contains information about different types of acoustic models.
 type AcousticModels struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Type of the acoustic model.
@@ -2856,7 +3131,7 @@ type AcousticModels struct {
 
 func (x *AcousticModels) Reset() {
 	*x = AcousticModels{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[28]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2868,7 +3143,7 @@ func (x *AcousticModels) String() string {
 func (*AcousticModels) ProtoMessage() {}
 
 func (x *AcousticModels) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[28]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2881,7 +3156,7 @@ func (x *AcousticModels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AcousticModels.ProtoReflect.Descriptor instead.
 func (*AcousticModels) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{28}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AcousticModels) GetType() string {
@@ -2954,7 +3229,7 @@ func (x *AcousticModels) GetParakeet() *Parakeet {
 	return nil
 }
 
-// <p>S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.</p>
+// S2tCloudServiceAmazon message contains settings for the Amazon web service Cloud service inference.
 type S2TCloudServiceAmazon struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Language of the audio to transcribe by Amazon web service s2t cloud service. It should be 4-letter language code
@@ -2984,7 +3259,7 @@ type S2TCloudServiceAmazon struct {
 
 func (x *S2TCloudServiceAmazon) Reset() {
 	*x = S2TCloudServiceAmazon{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[29]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2996,7 +3271,7 @@ func (x *S2TCloudServiceAmazon) String() string {
 func (*S2TCloudServiceAmazon) ProtoMessage() {}
 
 func (x *S2TCloudServiceAmazon) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[29]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3009,7 +3284,7 @@ func (x *S2TCloudServiceAmazon) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TCloudServiceAmazon.ProtoReflect.Descriptor instead.
 func (*S2TCloudServiceAmazon) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{29}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *S2TCloudServiceAmazon) GetLanguage() string {
@@ -3054,7 +3329,7 @@ func (x *S2TCloudServiceAmazon) GetVocabularyName() string {
 	return ""
 }
 
-// <p>S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.</p>
+// S2tCloudServiceDeepgram message contains settings for the Deepgram Cloud service inference.
 type S2TCloudServiceDeepgram struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Model name from one of the speech-to-text models provided by Deepgram for the desired use-case.
@@ -3085,7 +3360,7 @@ type S2TCloudServiceDeepgram struct {
 
 func (x *S2TCloudServiceDeepgram) Reset() {
 	*x = S2TCloudServiceDeepgram{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[30]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3097,7 +3372,7 @@ func (x *S2TCloudServiceDeepgram) String() string {
 func (*S2TCloudServiceDeepgram) ProtoMessage() {}
 
 func (x *S2TCloudServiceDeepgram) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[30]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3110,7 +3385,7 @@ func (x *S2TCloudServiceDeepgram) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TCloudServiceDeepgram.ProtoReflect.Descriptor instead.
 func (*S2TCloudServiceDeepgram) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{30}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *S2TCloudServiceDeepgram) GetModelName() string {
@@ -3162,7 +3437,7 @@ func (x *S2TCloudServiceDeepgram) GetDictation() bool {
 	return false
 }
 
-// <p>S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.</p>
+// S2tCloudServiceGoogle message contains settings for the Google Cloud service inference.
 type S2TCloudServiceGoogle struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Model name from one of the speech-to-text models provided by Google for the desired use-case.
@@ -3193,7 +3468,7 @@ type S2TCloudServiceGoogle struct {
 
 func (x *S2TCloudServiceGoogle) Reset() {
 	*x = S2TCloudServiceGoogle{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[31]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3205,7 +3480,7 @@ func (x *S2TCloudServiceGoogle) String() string {
 func (*S2TCloudServiceGoogle) ProtoMessage() {}
 
 func (x *S2TCloudServiceGoogle) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[31]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3218,7 +3493,7 @@ func (x *S2TCloudServiceGoogle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TCloudServiceGoogle.ProtoReflect.Descriptor instead.
 func (*S2TCloudServiceGoogle) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{31}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *S2TCloudServiceGoogle) GetModelName() string {
@@ -3270,7 +3545,7 @@ func (x *S2TCloudServiceGoogle) GetMaxAlternatives() int32 {
 	return 0
 }
 
-// <p>S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.</p>
+// S2tCloudServiceMicrosoft message contains settings for the Microsoft Azure Cloud service inference.
 type S2TCloudServiceMicrosoft struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Language of the audio to transcribe by Microsoft Azure s2t cloud service. It should be 4-letter language code
@@ -3288,7 +3563,7 @@ type S2TCloudServiceMicrosoft struct {
 
 func (x *S2TCloudServiceMicrosoft) Reset() {
 	*x = S2TCloudServiceMicrosoft{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[32]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3300,7 +3575,7 @@ func (x *S2TCloudServiceMicrosoft) String() string {
 func (*S2TCloudServiceMicrosoft) ProtoMessage() {}
 
 func (x *S2TCloudServiceMicrosoft) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[32]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3313,7 +3588,7 @@ func (x *S2TCloudServiceMicrosoft) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TCloudServiceMicrosoft.ProtoReflect.Descriptor instead.
 func (*S2TCloudServiceMicrosoft) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{32}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *S2TCloudServiceMicrosoft) GetLanguage() string {
@@ -3337,7 +3612,7 @@ func (x *S2TCloudServiceMicrosoft) GetUseDetailedOutputFormat() bool {
 	return false
 }
 
-// <p>Whisper contains information about the Whisper model.</p>
+// Whisper contains information about the Whisper model.
 type Whisper struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the model.
@@ -3354,7 +3629,7 @@ type Whisper struct {
 
 func (x *Whisper) Reset() {
 	*x = Whisper{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[33]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3366,7 +3641,7 @@ func (x *Whisper) String() string {
 func (*Whisper) ProtoMessage() {}
 
 func (x *Whisper) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[33]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3379,7 +3654,7 @@ func (x *Whisper) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Whisper.ProtoReflect.Descriptor instead.
 func (*Whisper) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{33}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *Whisper) GetModelPath() string {
@@ -3410,7 +3685,7 @@ func (x *Whisper) GetTask() string {
 	return ""
 }
 
-// <p>WhisperTriton contains information about the Whisper model using Triton.</p>
+// WhisperTriton contains information about the Whisper model using Triton.
 type WhisperTriton struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the processor.
@@ -3435,7 +3710,7 @@ type WhisperTriton struct {
 
 func (x *WhisperTriton) Reset() {
 	*x = WhisperTriton{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[34]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3447,7 +3722,7 @@ func (x *WhisperTriton) String() string {
 func (*WhisperTriton) ProtoMessage() {}
 
 func (x *WhisperTriton) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[34]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3460,7 +3735,7 @@ func (x *WhisperTriton) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WhisperTriton.ProtoReflect.Descriptor instead.
 func (*WhisperTriton) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{34}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *WhisperTriton) GetProcessorPath() string {
@@ -3519,7 +3794,7 @@ func (x *WhisperTriton) GetTritonServerPort() int64 {
 	return 0
 }
 
-// <p>Wav2Vec contains information about the Wav2Vec model.</p>
+// Wav2Vec contains information about the Wav2Vec model.
 type Wav2Vec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the model.
@@ -3532,7 +3807,7 @@ type Wav2Vec struct {
 
 func (x *Wav2Vec) Reset() {
 	*x = Wav2Vec{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[35]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3544,7 +3819,7 @@ func (x *Wav2Vec) String() string {
 func (*Wav2Vec) ProtoMessage() {}
 
 func (x *Wav2Vec) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[35]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3557,7 +3832,7 @@ func (x *Wav2Vec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wav2Vec.ProtoReflect.Descriptor instead.
 func (*Wav2Vec) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{35}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *Wav2Vec) GetModelPath() string {
@@ -3574,7 +3849,7 @@ func (x *Wav2Vec) GetUseGpu() bool {
 	return false
 }
 
-// <p>Wav2VecTriton contains information about the Wav2Vec model using Triton.</p>
+// Wav2VecTriton contains information about the Wav2Vec model using Triton.
 type Wav2VecTriton struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the processor.
@@ -3595,7 +3870,7 @@ type Wav2VecTriton struct {
 
 func (x *Wav2VecTriton) Reset() {
 	*x = Wav2VecTriton{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[36]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3607,7 +3882,7 @@ func (x *Wav2VecTriton) String() string {
 func (*Wav2VecTriton) ProtoMessage() {}
 
 func (x *Wav2VecTriton) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[36]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3620,7 +3895,7 @@ func (x *Wav2VecTriton) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Wav2VecTriton.ProtoReflect.Descriptor instead.
 func (*Wav2VecTriton) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{36}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *Wav2VecTriton) GetProcessorPath() string {
@@ -3665,7 +3940,7 @@ func (x *Wav2VecTriton) GetTritonServerPort() int64 {
 	return 0
 }
 
-// <p>Parakeet contains information about the Parakeet model.</p>
+// Parakeet contains information about the Parakeet model.
 type Parakeet struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Name of the Triton model.
@@ -3684,7 +3959,7 @@ type Parakeet struct {
 
 func (x *Parakeet) Reset() {
 	*x = Parakeet{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[37]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3696,7 +3971,7 @@ func (x *Parakeet) String() string {
 func (*Parakeet) ProtoMessage() {}
 
 func (x *Parakeet) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[37]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3709,7 +3984,7 @@ func (x *Parakeet) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Parakeet.ProtoReflect.Descriptor instead.
 func (*Parakeet) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{37}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *Parakeet) GetTritonModelName() string {
@@ -3747,7 +4022,7 @@ func (x *Parakeet) GetTritonServerPort() int64 {
 	return 0
 }
 
-// <p>PtFiles contains information about PT files.</p>
+// PtFiles contains information about PT files.
 type PtFiles struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the PT files.
@@ -3760,7 +4035,7 @@ type PtFiles struct {
 
 func (x *PtFiles) Reset() {
 	*x = PtFiles{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[38]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3772,7 +4047,7 @@ func (x *PtFiles) String() string {
 func (*PtFiles) ProtoMessage() {}
 
 func (x *PtFiles) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[38]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3785,7 +4060,7 @@ func (x *PtFiles) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PtFiles.ProtoReflect.Descriptor instead.
 func (*PtFiles) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{38}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PtFiles) GetPath() string {
@@ -3802,7 +4077,7 @@ func (x *PtFiles) GetStep() string {
 	return ""
 }
 
-// <p>CkptFile contains information about checkpoint files.</p>
+// CkptFile contains information about checkpoint files.
 type CkptFile struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the checkpoint file.
@@ -3813,7 +4088,7 @@ type CkptFile struct {
 
 func (x *CkptFile) Reset() {
 	*x = CkptFile{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[39]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3825,7 +4100,7 @@ func (x *CkptFile) String() string {
 func (*CkptFile) ProtoMessage() {}
 
 func (x *CkptFile) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[39]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3838,7 +4113,7 @@ func (x *CkptFile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CkptFile.ProtoReflect.Descriptor instead.
 func (*CkptFile) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{39}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *CkptFile) GetPath() string {
@@ -3848,7 +4123,7 @@ func (x *CkptFile) GetPath() string {
 	return ""
 }
 
-// <p>LanguageModels contains information about language models.</p>
+// LanguageModels contains information about language models.
 type LanguageModels struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the directory of language models.
@@ -3867,7 +4142,7 @@ type LanguageModels struct {
 
 func (x *LanguageModels) Reset() {
 	*x = LanguageModels{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[40]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3879,7 +4154,7 @@ func (x *LanguageModels) String() string {
 func (*LanguageModels) ProtoMessage() {}
 
 func (x *LanguageModels) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[40]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3892,7 +4167,7 @@ func (x *LanguageModels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LanguageModels.ProtoReflect.Descriptor instead.
 func (*LanguageModels) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{40}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *LanguageModels) GetPath() string {
@@ -3930,7 +4205,7 @@ func (x *LanguageModels) GetBeamSearchScorerBeta() float32 {
 	return 0
 }
 
-// <p>StreamingServer contains information about the streaming server.</p>
+// StreamingServer contains information about the streaming server.
 type StreamingServer struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Hostname of the streaming server.
@@ -3947,7 +4222,7 @@ type StreamingServer struct {
 
 func (x *StreamingServer) Reset() {
 	*x = StreamingServer{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[41]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3959,7 +4234,7 @@ func (x *StreamingServer) String() string {
 func (*StreamingServer) ProtoMessage() {}
 
 func (x *StreamingServer) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[41]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3972,7 +4247,7 @@ func (x *StreamingServer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingServer.ProtoReflect.Descriptor instead.
 func (*StreamingServer) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{41}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *StreamingServer) GetHost() string {
@@ -4003,7 +4278,7 @@ func (x *StreamingServer) GetStreamingSpeechRecognition() *StreamingSpeechRecogn
 	return nil
 }
 
-// <p>StreamingSpeechRecognition contains information about streaming speech recognition settings.</p>
+// StreamingSpeechRecognition contains information about streaming speech recognition settings.
 type StreamingSpeechRecognition struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Indicates whether to transcribe non-final results for every stream of this pipeline. Unset: the server
@@ -4034,7 +4309,7 @@ type StreamingSpeechRecognition struct {
 
 func (x *StreamingSpeechRecognition) Reset() {
 	*x = StreamingSpeechRecognition{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[42]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4046,7 +4321,7 @@ func (x *StreamingSpeechRecognition) String() string {
 func (*StreamingSpeechRecognition) ProtoMessage() {}
 
 func (x *StreamingSpeechRecognition) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[42]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4059,7 +4334,7 @@ func (x *StreamingSpeechRecognition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StreamingSpeechRecognition.ProtoReflect.Descriptor instead.
 func (*StreamingSpeechRecognition) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{42}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *StreamingSpeechRecognition) GetTranscribeNotFinal() bool {
@@ -4111,14 +4386,9 @@ func (x *StreamingSpeechRecognition) GetTranscribeNotFinalPeriodSeconds() float3
 	return 0
 }
 
-// <p>TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has
-// finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it
-// apply to every detector.</p>
-// <p>Precedence for every field: the request config's value
-// (<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value
-// (<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request
-// config chooses a different detector than the pipeline config, the request config's detector is used with only
-// its own fields: none of the pipeline config's detector fields carry over.</p>
+// TurnDetectionOptions configures turn detection: deciding, at a pause of the caller, whether the caller has finished the turn. Exactly one turn detector is chosen by <code>oneof_turn_detector</code>; the fields outside it apply to every detector.
+//
+// Precedence for every field: the request config's value (<code>TranscribeRequestConfig.utterance_detection.turn_detection</code>), then the pipeline config's value (<code>StreamingSpeechRecognition.turn_detection</code>), then the server's configured value. When the request config chooses a different detector than the pipeline config, the request config's detector is used with only its own fields: none of the pipeline config's detector fields carry over.
 type TurnDetectionOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Indicates if the turn-detection feature is active.
@@ -4182,7 +4452,7 @@ type TurnDetectionOptions struct {
 
 func (x *TurnDetectionOptions) Reset() {
 	*x = TurnDetectionOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[43]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4194,7 +4464,7 @@ func (x *TurnDetectionOptions) String() string {
 func (*TurnDetectionOptions) ProtoMessage() {}
 
 func (x *TurnDetectionOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[43]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4207,7 +4477,7 @@ func (x *TurnDetectionOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnDetectionOptions.ProtoReflect.Descriptor instead.
 func (*TurnDetectionOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{43}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *TurnDetectionOptions) GetActive() bool {
@@ -4358,8 +4628,7 @@ func (*TurnDetectionOptions_TurnDetectionOndewoDeFusionOptions) isTurnDetectionO
 func (*TurnDetectionOptions_TurnDetectionPipecatSmartTurnOptions) isTurnDetectionOptions_OneofTurnDetector() {
 }
 
-// <p>TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts
-// below and the transcription of the turn, whether the caller has finished.</p>
+// TurnDetectionChatLlmOptions configures a chat LLM as the turn detector: the LLM is asked, with the prompts below and the transcription of the turn, whether the caller has finished.
 type TurnDetectionChatLlmOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. The OpenAI-compatible endpoint and model of the chat LLM. Unset fields take the server's
@@ -4376,7 +4645,7 @@ type TurnDetectionChatLlmOptions struct {
 
 func (x *TurnDetectionChatLlmOptions) Reset() {
 	*x = TurnDetectionChatLlmOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[44]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4388,7 +4657,7 @@ func (x *TurnDetectionChatLlmOptions) String() string {
 func (*TurnDetectionChatLlmOptions) ProtoMessage() {}
 
 func (x *TurnDetectionChatLlmOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[44]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4401,7 +4670,7 @@ func (x *TurnDetectionChatLlmOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnDetectionChatLlmOptions.ProtoReflect.Descriptor instead.
 func (*TurnDetectionChatLlmOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{44}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *TurnDetectionChatLlmOptions) GetOpenaiLlmOptions() *OpenaiLlmOptions {
@@ -4425,10 +4694,7 @@ func (x *TurnDetectionChatLlmOptions) GetUserPrompt() string {
 	return ""
 }
 
-// <p>TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g.
-// <code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the
-// end-of-utterance token after the turn's transcription and, when
-// <code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.</p>
+// TurnDetectionEndOfUtteranceLlmOptions configures an end-of-utterance LLM (LiveKit-shaped, e.g. <code>livekit/turn-detector</code>) as the turn detector: the model scores the probability of the end-of-utterance token after the turn's transcription and, when <code>TurnDetectionOptions.turn_detection_conversation_context</code> is set, the turns before it.
 type TurnDetectionEndOfUtteranceLlmOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. The OpenAI-compatible endpoint and served model name. Unset fields take the server's configured
@@ -4458,7 +4724,7 @@ type TurnDetectionEndOfUtteranceLlmOptions struct {
 
 func (x *TurnDetectionEndOfUtteranceLlmOptions) Reset() {
 	*x = TurnDetectionEndOfUtteranceLlmOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[45]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4470,7 +4736,7 @@ func (x *TurnDetectionEndOfUtteranceLlmOptions) String() string {
 func (*TurnDetectionEndOfUtteranceLlmOptions) ProtoMessage() {}
 
 func (x *TurnDetectionEndOfUtteranceLlmOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[45]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4483,7 +4749,7 @@ func (x *TurnDetectionEndOfUtteranceLlmOptions) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use TurnDetectionEndOfUtteranceLlmOptions.ProtoReflect.Descriptor instead.
 func (*TurnDetectionEndOfUtteranceLlmOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{45}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *TurnDetectionEndOfUtteranceLlmOptions) GetOpenaiLlmOptions() *OpenaiLlmOptions {
@@ -4521,8 +4787,7 @@ func (x *TurnDetectionEndOfUtteranceLlmOptions) GetExactProbability() bool {
 	return false
 }
 
-// <p>TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges
-// the turn from its text and word timing and is served by vLLM.</p>
+// TurnDetectionOndewoDeOptions configures the ONDEWO German turn-detection model as the turn detector. It judges the turn from its text and word timing and is served by vLLM.
 type TurnDetectionOndewoDeOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. The vLLM deployment: <code>base_url</code>, <code>api_key</code> and <code>timeout</code> address
@@ -4541,7 +4806,7 @@ type TurnDetectionOndewoDeOptions struct {
 
 func (x *TurnDetectionOndewoDeOptions) Reset() {
 	*x = TurnDetectionOndewoDeOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[46]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4553,7 +4818,7 @@ func (x *TurnDetectionOndewoDeOptions) String() string {
 func (*TurnDetectionOndewoDeOptions) ProtoMessage() {}
 
 func (x *TurnDetectionOndewoDeOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[46]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4566,7 +4831,7 @@ func (x *TurnDetectionOndewoDeOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnDetectionOndewoDeOptions.ProtoReflect.Descriptor instead.
 func (*TurnDetectionOndewoDeOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{46}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *TurnDetectionOndewoDeOptions) GetOpenaiLlmOptions() *OpenaiLlmOptions {
@@ -4583,9 +4848,7 @@ func (x *TurnDetectionOndewoDeOptions) GetEndOfTurnProbabilityThreshold() float3
 	return 0
 }
 
-// <p>TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO
-// German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn
-// probability. The Triton heads, the text model's served name and the weights file are server settings.</p>
+// TurnDetectionOndewoDeFusionOptions configures the ONDEWO German fusion turn detector. It combines the ONDEWO German text model on vLLM, acoustic heads on Triton and signals computed from the stream into one end-of-turn probability. The Triton heads, the text model's served name and the weights file are server settings.
 type TurnDetectionOndewoDeFusionOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Addresses the vLLM deployment of the text model (<code>base_url</code>, <code>api_key</code>,
@@ -4601,7 +4864,7 @@ type TurnDetectionOndewoDeFusionOptions struct {
 
 func (x *TurnDetectionOndewoDeFusionOptions) Reset() {
 	*x = TurnDetectionOndewoDeFusionOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[47]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4613,7 +4876,7 @@ func (x *TurnDetectionOndewoDeFusionOptions) String() string {
 func (*TurnDetectionOndewoDeFusionOptions) ProtoMessage() {}
 
 func (x *TurnDetectionOndewoDeFusionOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[47]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4626,7 +4889,7 @@ func (x *TurnDetectionOndewoDeFusionOptions) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use TurnDetectionOndewoDeFusionOptions.ProtoReflect.Descriptor instead.
 func (*TurnDetectionOndewoDeFusionOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{47}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *TurnDetectionOndewoDeFusionOptions) GetOpenaiLlmOptions() *OpenaiLlmOptions {
@@ -4643,9 +4906,9 @@ func (x *TurnDetectionOndewoDeFusionOptions) GetEndOfTurnProbabilityThreshold() 
 	return 0
 }
 
-// <p>TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the
-// turn from the caller's audio alone and is served by Triton.</p>
-// <p>Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a></p>
+// TurnDetectionPipecatSmartTurnOptions configures pipecat Smart Turn v3.2 as the turn detector. It judges the turn from the caller's audio alone and is served by Triton.
+//
+// Model: <a href="https://github.com/pipecat-ai/smart-turn">pipecat Smart Turn</a>
 type TurnDetectionPipecatSmartTurnOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Full name of the Triton model. Unset = the server's configured value (default:
@@ -4679,7 +4942,7 @@ type TurnDetectionPipecatSmartTurnOptions struct {
 
 func (x *TurnDetectionPipecatSmartTurnOptions) Reset() {
 	*x = TurnDetectionPipecatSmartTurnOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[48]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4691,7 +4954,7 @@ func (x *TurnDetectionPipecatSmartTurnOptions) String() string {
 func (*TurnDetectionPipecatSmartTurnOptions) ProtoMessage() {}
 
 func (x *TurnDetectionPipecatSmartTurnOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[48]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4704,7 +4967,7 @@ func (x *TurnDetectionPipecatSmartTurnOptions) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use TurnDetectionPipecatSmartTurnOptions.ProtoReflect.Descriptor instead.
 func (*TurnDetectionPipecatSmartTurnOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{48}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *TurnDetectionPipecatSmartTurnOptions) GetModelName() string {
@@ -4749,9 +5012,7 @@ func (x *TurnDetectionPipecatSmartTurnOptions) GetEndOfTurnProbabilityThreshold(
 	return 0
 }
 
-// <p>TurnDetectionConversationContext carries the latest turns of the conversation for
-// <code>TurnDetectionEndOfUtteranceLlmOptions</code> (see
-// <code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.</p>
+// TurnDetectionConversationContext carries the latest turns of the conversation for <code>TurnDetectionEndOfUtteranceLlmOptions</code> (see <code>TurnDetectionOptions.turn_detection_conversation_context</code>). No other detector reads it.
 type TurnDetectionConversationContext struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The turns of the conversation, oldest first. They EXCLUDE the caller's utterance under evaluation, which
@@ -4763,7 +5024,7 @@ type TurnDetectionConversationContext struct {
 
 func (x *TurnDetectionConversationContext) Reset() {
 	*x = TurnDetectionConversationContext{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[49]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4775,7 +5036,7 @@ func (x *TurnDetectionConversationContext) String() string {
 func (*TurnDetectionConversationContext) ProtoMessage() {}
 
 func (x *TurnDetectionConversationContext) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[49]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4788,7 +5049,7 @@ func (x *TurnDetectionConversationContext) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnDetectionConversationContext.ProtoReflect.Descriptor instead.
 func (*TurnDetectionConversationContext) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{49}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *TurnDetectionConversationContext) GetTurnDetectionContextTurns() []*TurnDetectionContextTurn {
@@ -4798,8 +5059,7 @@ func (x *TurnDetectionConversationContext) GetTurnDetectionContextTurns() []*Tur
 	return nil
 }
 
-// <p>One turn of the conversation context of the turn detection, read only by
-// <code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
+// One turn of the conversation context of the turn detection, read only by <code>TurnDetectionEndOfUtteranceLlmOptions</code>.
 type TurnDetectionContextTurn struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Who spoke the turn.
@@ -4812,7 +5072,7 @@ type TurnDetectionContextTurn struct {
 
 func (x *TurnDetectionContextTurn) Reset() {
 	*x = TurnDetectionContextTurn{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[50]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4824,7 +5084,7 @@ func (x *TurnDetectionContextTurn) String() string {
 func (*TurnDetectionContextTurn) ProtoMessage() {}
 
 func (x *TurnDetectionContextTurn) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[50]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4837,7 +5097,7 @@ func (x *TurnDetectionContextTurn) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnDetectionContextTurn.ProtoReflect.Descriptor instead.
 func (*TurnDetectionContextTurn) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{50}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *TurnDetectionContextTurn) GetRole() TurnDetectionContextTurn_Role {
@@ -4854,8 +5114,7 @@ func (x *TurnDetectionContextTurn) GetText() string {
 	return ""
 }
 
-// <p>TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other
-// detector reads them.</p>
+// TurnDetectionHoldBands carries the hold bands of <code>TurnDetectionEndOfUtteranceLlmOptions</code>. No other detector reads them.
 type TurnDetectionHoldBands struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The bands, each holding a turn judged finished with a probability below its upper bound: the first band,
@@ -4868,7 +5127,7 @@ type TurnDetectionHoldBands struct {
 
 func (x *TurnDetectionHoldBands) Reset() {
 	*x = TurnDetectionHoldBands{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[51]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4880,7 +5139,7 @@ func (x *TurnDetectionHoldBands) String() string {
 func (*TurnDetectionHoldBands) ProtoMessage() {}
 
 func (x *TurnDetectionHoldBands) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[51]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4893,7 +5152,7 @@ func (x *TurnDetectionHoldBands) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnDetectionHoldBands.ProtoReflect.Descriptor instead.
 func (*TurnDetectionHoldBands) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{51}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *TurnDetectionHoldBands) GetTurnDetectionHoldBands() []*TurnDetectionHoldBand {
@@ -4903,7 +5162,7 @@ func (x *TurnDetectionHoldBands) GetTurnDetectionHoldBands() []*TurnDetectionHol
 	return nil
 }
 
-// <p>One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.</p>
+// One hold band of <code>TurnDetectionEndOfUtteranceLlmOptions</code>.
 type TurnDetectionHoldBand struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// The exclusive upper bound of the end-of-utterance probabilities this band covers, valid range: 0 - 1.
@@ -4917,7 +5176,7 @@ type TurnDetectionHoldBand struct {
 
 func (x *TurnDetectionHoldBand) Reset() {
 	*x = TurnDetectionHoldBand{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[52]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4929,7 +5188,7 @@ func (x *TurnDetectionHoldBand) String() string {
 func (*TurnDetectionHoldBand) ProtoMessage() {}
 
 func (x *TurnDetectionHoldBand) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[52]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4942,7 +5201,7 @@ func (x *TurnDetectionHoldBand) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TurnDetectionHoldBand.ProtoReflect.Descriptor instead.
 func (*TurnDetectionHoldBand) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{52}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *TurnDetectionHoldBand) GetUpperProbability() float32 {
@@ -4959,7 +5218,7 @@ func (x *TurnDetectionHoldBand) GetMaxSilenceSeconds() float32 {
 	return 0
 }
 
-// <p>Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.</p>
+// Configuration options for OpenAI client chat completion requests used in turn detection and LLM post-processing.
 type OpenaiLlmOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. The API key used to authenticate with the OpenAI API.
@@ -5079,7 +5338,7 @@ type OpenaiLlmOptions struct {
 
 func (x *OpenaiLlmOptions) Reset() {
 	*x = OpenaiLlmOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[53]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5091,7 +5350,7 @@ func (x *OpenaiLlmOptions) String() string {
 func (*OpenaiLlmOptions) ProtoMessage() {}
 
 func (x *OpenaiLlmOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[53]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5104,7 +5363,7 @@ func (x *OpenaiLlmOptions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OpenaiLlmOptions.ProtoReflect.Descriptor instead.
 func (*OpenaiLlmOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{53}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *OpenaiLlmOptions) GetApiKey() string {
@@ -5345,7 +5604,7 @@ func (x *OpenaiLlmOptions) GetExtraBody() *structpb.Struct {
 	return nil
 }
 
-// <p>VoiceActivityDetection contains information about voice activity detection settings.</p>
+// VoiceActivityDetection contains information about voice activity detection settings.
 type VoiceActivityDetection struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Deprecated in favour of <code>vad_method</code>, but still honoured so that configurations
@@ -5375,7 +5634,7 @@ type VoiceActivityDetection struct {
 
 func (x *VoiceActivityDetection) Reset() {
 	*x = VoiceActivityDetection{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[54]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5387,7 +5646,7 @@ func (x *VoiceActivityDetection) String() string {
 func (*VoiceActivityDetection) ProtoMessage() {}
 
 func (x *VoiceActivityDetection) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[54]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5400,7 +5659,7 @@ func (x *VoiceActivityDetection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VoiceActivityDetection.ProtoReflect.Descriptor instead.
 func (*VoiceActivityDetection) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{54}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *VoiceActivityDetection) GetActive() string {
@@ -5452,8 +5711,9 @@ func (x *VoiceActivityDetection) GetTsdMethod() TsdMethod {
 	return TsdMethod_TSD_METHOD_UNSPECIFIED
 }
 
-// <p>Pyannote contains configuration for the Pyannote voice activity detection model.</p>
-// <p>Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a></p>
+// Pyannote contains configuration for the Pyannote voice activity detection model.
+//
+// Library: <a href="https://github.com/pyannote/pyannote-audio/blob/develop/tutorials/voice_activity_detection.ipynb">pyannote-audio</a>
 type Pyannote struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Full name of the Pyannote model.
@@ -5476,7 +5736,7 @@ type Pyannote struct {
 
 func (x *Pyannote) Reset() {
 	*x = Pyannote{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[55]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5488,7 +5748,7 @@ func (x *Pyannote) String() string {
 func (*Pyannote) ProtoMessage() {}
 
 func (x *Pyannote) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[55]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5501,7 +5761,7 @@ func (x *Pyannote) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pyannote.ProtoReflect.Descriptor instead.
 func (*Pyannote) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{55}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *Pyannote) GetModelName() string {
@@ -5546,11 +5806,11 @@ func (x *Pyannote) GetTritonServerPort() int64 {
 	return 0
 }
 
-// <p>Silero contains configuration for the Silero voice activity detection model.</p>
-// <p>Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than
-// <code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have
-// upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.</p>
-// <p>Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a></p>
+// Silero contains configuration for the Silero voice activity detection model.
+//
+// Unlike <code>Pyannote</code>, Silero is configured with its own parameters rather than <code>(min_duration_on, min_duration_off)</code>. They carry exactly the meaning they have upstream in <code>get_speech_timestamps</code> / <code>VADIterator</code>.
+//
+// Library: <a href="https://github.com/snakers4/silero-vad">silero-vad</a>
 type Silero struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Full name of the Silero model.
@@ -5585,7 +5845,7 @@ type Silero struct {
 
 func (x *Silero) Reset() {
 	*x = Silero{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[56]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5597,7 +5857,7 @@ func (x *Silero) String() string {
 func (*Silero) ProtoMessage() {}
 
 func (x *Silero) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[56]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5610,7 +5870,7 @@ func (x *Silero) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Silero.ProtoReflect.Descriptor instead.
 func (*Silero) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{56}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *Silero) GetModelName() string {
@@ -5669,11 +5929,9 @@ func (x *Silero) GetTritonServerPort() int64 {
 	return 0
 }
 
-// <p>WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD)
-// model. Given a reference speaker embedding, it decides whether a newly detected utterance
-// was spoken by the same person, so that speech from a different speaker (e.g. background
-// noise, crosstalk, or a barge-in) can be rejected.</p>
-// <p>Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a></p>
+// WespeakerTsd contains configuration for the WeSpeaker target-speaker detection (TSD) model. Given a reference speaker embedding, it decides whether a newly detected utterance was spoken by the same person, so that speech from a different speaker (e.g. background noise, crosstalk, or a barge-in) can be rejected.
+//
+// Library: <a href="https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM">wespeaker-voxceleb-resnet34-LM</a>
 type WespeakerTsd struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Indicates if target-speaker detection is active.
@@ -5703,7 +5961,7 @@ type WespeakerTsd struct {
 
 func (x *WespeakerTsd) Reset() {
 	*x = WespeakerTsd{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[57]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5715,7 +5973,7 @@ func (x *WespeakerTsd) String() string {
 func (*WespeakerTsd) ProtoMessage() {}
 
 func (x *WespeakerTsd) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[57]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5728,7 +5986,7 @@ func (x *WespeakerTsd) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WespeakerTsd.ProtoReflect.Descriptor instead.
 func (*WespeakerTsd) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{57}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *WespeakerTsd) GetActive() bool {
@@ -5780,7 +6038,7 @@ func (x *WespeakerTsd) GetReferenceMaxLength() float32 {
 	return 0
 }
 
-// <p>PostProcessing contains the configuration for post-processing.</p>
+// PostProcessing contains the configuration for post-processing.
 type PostProcessing struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of names of active post-processors.
@@ -5793,7 +6051,7 @@ type PostProcessing struct {
 
 func (x *PostProcessing) Reset() {
 	*x = PostProcessing{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[58]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5805,7 +6063,7 @@ func (x *PostProcessing) String() string {
 func (*PostProcessing) ProtoMessage() {}
 
 func (x *PostProcessing) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[58]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5818,7 +6076,7 @@ func (x *PostProcessing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostProcessing.ProtoReflect.Descriptor instead.
 func (*PostProcessing) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{58}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *PostProcessing) GetPipeline() []string {
@@ -5835,7 +6093,7 @@ func (x *PostProcessing) GetPostProcessors() *PostProcessors {
 	return nil
 }
 
-// <p>PostProcessors contains configurations for post-processors.</p>
+// PostProcessors contains configurations for post-processors.
 type PostProcessors struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Configuration of the SymSpell spelling correction.
@@ -5850,7 +6108,7 @@ type PostProcessors struct {
 
 func (x *PostProcessors) Reset() {
 	*x = PostProcessors{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[59]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5862,7 +6120,7 @@ func (x *PostProcessors) String() string {
 func (*PostProcessors) ProtoMessage() {}
 
 func (x *PostProcessors) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[59]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5875,7 +6133,7 @@ func (x *PostProcessors) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PostProcessors.ProtoReflect.Descriptor instead.
 func (*PostProcessors) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{59}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *PostProcessors) GetSymSpell() *SymSpell {
@@ -5899,7 +6157,7 @@ func (x *PostProcessors) GetLlmPostProcessing() *S2TLlmPostProcessing {
 	return nil
 }
 
-// <p>SymSpell contains configuration for the SymSpell spelling correction.</p>
+// SymSpell contains configuration for the SymSpell spelling correction.
 type SymSpell struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Path to the dictionary used by symspell
@@ -5915,7 +6173,7 @@ type SymSpell struct {
 
 func (x *SymSpell) Reset() {
 	*x = SymSpell{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[60]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5927,7 +6185,7 @@ func (x *SymSpell) String() string {
 func (*SymSpell) ProtoMessage() {}
 
 func (x *SymSpell) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[60]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5940,7 +6198,7 @@ func (x *SymSpell) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SymSpell.ProtoReflect.Descriptor instead.
 func (*SymSpell) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{60}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *SymSpell) GetDictPath() string {
@@ -5964,7 +6222,7 @@ func (x *SymSpell) GetPrefixLength() int64 {
 	return 0
 }
 
-// <p>S2tNormalization contains configuration for the speech-to-text normalization.</p>
+// S2tNormalization contains configuration for the speech-to-text normalization.
 type S2TNormalization struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Language for normalization of transcriptions.
@@ -5977,7 +6235,7 @@ type S2TNormalization struct {
 
 func (x *S2TNormalization) Reset() {
 	*x = S2TNormalization{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[61]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5989,7 +6247,7 @@ func (x *S2TNormalization) String() string {
 func (*S2TNormalization) ProtoMessage() {}
 
 func (x *S2TNormalization) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[61]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6002,7 +6260,7 @@ func (x *S2TNormalization) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TNormalization.ProtoReflect.Descriptor instead.
 func (*S2TNormalization) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{61}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *S2TNormalization) GetLanguage() string {
@@ -6019,7 +6277,7 @@ func (x *S2TNormalization) GetPipeline() []string {
 	return nil
 }
 
-// <p>S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.</p>
+// S2tLlmPostProcessing contains configuration for the speech-to-text postprocessing with LLM.
 type S2TLlmPostProcessing struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Configuration options for the OpenAI client used for post-processing.
@@ -6052,7 +6310,7 @@ type S2TLlmPostProcessing struct {
 
 func (x *S2TLlmPostProcessing) Reset() {
 	*x = S2TLlmPostProcessing{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[62]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6064,7 +6322,7 @@ func (x *S2TLlmPostProcessing) String() string {
 func (*S2TLlmPostProcessing) ProtoMessage() {}
 
 func (x *S2TLlmPostProcessing) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[62]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6077,7 +6335,7 @@ func (x *S2TLlmPostProcessing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use S2TLlmPostProcessing.ProtoReflect.Descriptor instead.
 func (*S2TLlmPostProcessing) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{62}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *S2TLlmPostProcessing) GetS2TLlmPostProcessingOpenaiOptions() *OpenaiLlmOptions {
@@ -6164,7 +6422,7 @@ func (x *S2TLlmPostProcessing) GetS2TLlmPostProcessingUserPromptOptions() *S2TLl
 	return nil
 }
 
-// <p>Configuration of the options to translation task in LLM post-processing.</p>
+// Configuration of the options to translation task in LLM post-processing.
 type S2TLlmPostProcessingTranslationOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Indicates if the translation task of LLM post-processing is active.
@@ -6179,7 +6437,7 @@ type S2TLlmPostProcessingTranslationOptions struct {
 
 func (x *S2TLlmPostProcessingTranslationOptions) Reset() {
 	*x = S2TLlmPostProcessingTranslationOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[63]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6191,7 +6449,7 @@ func (x *S2TLlmPostProcessingTranslationOptions) String() string {
 func (*S2TLlmPostProcessingTranslationOptions) ProtoMessage() {}
 
 func (x *S2TLlmPostProcessingTranslationOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[63]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6204,7 +6462,7 @@ func (x *S2TLlmPostProcessingTranslationOptions) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use S2TLlmPostProcessingTranslationOptions.ProtoReflect.Descriptor instead.
 func (*S2TLlmPostProcessingTranslationOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{63}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *S2TLlmPostProcessingTranslationOptions) GetActive() bool {
@@ -6228,7 +6486,7 @@ func (x *S2TLlmPostProcessingTranslationOptions) GetPrompt() string {
 	return ""
 }
 
-// <p>Configuration of the options to inverse-normalization task in LLM post-processing.</p>
+// Configuration of the options to inverse-normalization task in LLM post-processing.
 type S2TLlmPostProcessingInverseNormalizationOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Indicates if the inverse-normalization task of LLM post-processing is active.
@@ -6251,7 +6509,7 @@ type S2TLlmPostProcessingInverseNormalizationOptions struct {
 
 func (x *S2TLlmPostProcessingInverseNormalizationOptions) Reset() {
 	*x = S2TLlmPostProcessingInverseNormalizationOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[64]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6263,7 +6521,7 @@ func (x *S2TLlmPostProcessingInverseNormalizationOptions) String() string {
 func (*S2TLlmPostProcessingInverseNormalizationOptions) ProtoMessage() {}
 
 func (x *S2TLlmPostProcessingInverseNormalizationOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[64]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6276,7 +6534,7 @@ func (x *S2TLlmPostProcessingInverseNormalizationOptions) ProtoReflect() protore
 
 // Deprecated: Use S2TLlmPostProcessingInverseNormalizationOptions.ProtoReflect.Descriptor instead.
 func (*S2TLlmPostProcessingInverseNormalizationOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{64}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *S2TLlmPostProcessingInverseNormalizationOptions) GetActive() bool {
@@ -6328,7 +6586,7 @@ func (x *S2TLlmPostProcessingInverseNormalizationOptions) GetTimeZone() *S2TLlmP
 	return nil
 }
 
-// <p>Configuration of the options to normalization task in LLM post-processing.</p>
+// Configuration of the options to normalization task in LLM post-processing.
 type S2TLlmPostProcessingNormalizationOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Indicates if the normalization task of LLM post-processing is active.
@@ -6351,7 +6609,7 @@ type S2TLlmPostProcessingNormalizationOptions struct {
 
 func (x *S2TLlmPostProcessingNormalizationOptions) Reset() {
 	*x = S2TLlmPostProcessingNormalizationOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[65]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6363,7 +6621,7 @@ func (x *S2TLlmPostProcessingNormalizationOptions) String() string {
 func (*S2TLlmPostProcessingNormalizationOptions) ProtoMessage() {}
 
 func (x *S2TLlmPostProcessingNormalizationOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[65]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6376,7 +6634,7 @@ func (x *S2TLlmPostProcessingNormalizationOptions) ProtoReflect() protoreflect.M
 
 // Deprecated: Use S2TLlmPostProcessingNormalizationOptions.ProtoReflect.Descriptor instead.
 func (*S2TLlmPostProcessingNormalizationOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{65}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *S2TLlmPostProcessingNormalizationOptions) GetActive() bool {
@@ -6428,7 +6686,7 @@ func (x *S2TLlmPostProcessingNormalizationOptions) GetTimeZone() *S2TLlmPostProc
 	return nil
 }
 
-// <p>Configuration of the options to summarization task in LLM post-processing.</p>
+// Configuration of the options to summarization task in LLM post-processing.
 type S2TLlmPostProcessingSummarizationOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Indicates if the summarization task of LLM post-processing is active.
@@ -6445,7 +6703,7 @@ type S2TLlmPostProcessingSummarizationOptions struct {
 
 func (x *S2TLlmPostProcessingSummarizationOptions) Reset() {
 	*x = S2TLlmPostProcessingSummarizationOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[66]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6457,7 +6715,7 @@ func (x *S2TLlmPostProcessingSummarizationOptions) String() string {
 func (*S2TLlmPostProcessingSummarizationOptions) ProtoMessage() {}
 
 func (x *S2TLlmPostProcessingSummarizationOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[66]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6470,7 +6728,7 @@ func (x *S2TLlmPostProcessingSummarizationOptions) ProtoReflect() protoreflect.M
 
 // Deprecated: Use S2TLlmPostProcessingSummarizationOptions.ProtoReflect.Descriptor instead.
 func (*S2TLlmPostProcessingSummarizationOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{66}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *S2TLlmPostProcessingSummarizationOptions) GetActive() bool {
@@ -6501,9 +6759,7 @@ func (x *S2TLlmPostProcessingSummarizationOptions) GetMaxChars() int32 {
 	return 0
 }
 
-// <p>Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number,
-// date and time, credit card number, social security number, time zone).
-// Used by both normalization and inverse-normalization tasks.</p>
+// Common configuration for an individual LLM post-processing sub-task (e.g. email, phone number, date and time, credit card number, social security number, time zone). Used by both normalization and inverse-normalization tasks.
 type S2TLlmPostProcessingSubTaskOptions struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Indicates if this sub-task is active.
@@ -6517,7 +6773,7 @@ type S2TLlmPostProcessingSubTaskOptions struct {
 
 func (x *S2TLlmPostProcessingSubTaskOptions) Reset() {
 	*x = S2TLlmPostProcessingSubTaskOptions{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[67]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6529,7 +6785,7 @@ func (x *S2TLlmPostProcessingSubTaskOptions) String() string {
 func (*S2TLlmPostProcessingSubTaskOptions) ProtoMessage() {}
 
 func (x *S2TLlmPostProcessingSubTaskOptions) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[67]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6542,7 +6798,7 @@ func (x *S2TLlmPostProcessingSubTaskOptions) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use S2TLlmPostProcessingSubTaskOptions.ProtoReflect.Descriptor instead.
 func (*S2TLlmPostProcessingSubTaskOptions) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{67}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *S2TLlmPostProcessingSubTaskOptions) GetActive() bool {
@@ -6559,7 +6815,7 @@ func (x *S2TLlmPostProcessingSubTaskOptions) GetPrompt() string {
 	return ""
 }
 
-// <p>Logging contains configuration for logging.</p>
+// Logging contains configuration for logging.
 type Logging struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Type of logging.
@@ -6572,7 +6828,7 @@ type Logging struct {
 
 func (x *Logging) Reset() {
 	*x = Logging{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[68]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6584,7 +6840,7 @@ func (x *Logging) String() string {
 func (*Logging) ProtoMessage() {}
 
 func (x *Logging) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[68]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6597,7 +6853,7 @@ func (x *Logging) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Logging.ProtoReflect.Descriptor instead.
 func (*Logging) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{68}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *Logging) GetType() string {
@@ -6614,7 +6870,7 @@ func (x *Logging) GetPath() string {
 	return ""
 }
 
-// <p>ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.</p>
+// ListS2tLanguageModelsRequest is used to request a list of available language models for specified pipelines.
 type ListS2TLanguageModelsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// List of pipeline IDs to retrieve their available language models.
@@ -6626,7 +6882,7 @@ type ListS2TLanguageModelsRequest struct {
 
 func (x *ListS2TLanguageModelsRequest) Reset() {
 	*x = ListS2TLanguageModelsRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[69]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6638,7 +6894,7 @@ func (x *ListS2TLanguageModelsRequest) String() string {
 func (*ListS2TLanguageModelsRequest) ProtoMessage() {}
 
 func (x *ListS2TLanguageModelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[69]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6651,7 +6907,7 @@ func (x *ListS2TLanguageModelsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TLanguageModelsRequest.ProtoReflect.Descriptor instead.
 func (*ListS2TLanguageModelsRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{69}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *ListS2TLanguageModelsRequest) GetIds() []string {
@@ -6661,7 +6917,7 @@ func (x *ListS2TLanguageModelsRequest) GetIds() []string {
 	return nil
 }
 
-// <p>LanguageModelPipelineId contains information about a pipeline and its available language models.</p>
+// LanguageModelPipelineId contains information about a pipeline and its available language models.
 type LanguageModelPipelineId struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// A pipeline ID. Example: &quot;pipeline_1&quot;
@@ -6674,7 +6930,7 @@ type LanguageModelPipelineId struct {
 
 func (x *LanguageModelPipelineId) Reset() {
 	*x = LanguageModelPipelineId{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[70]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6686,7 +6942,7 @@ func (x *LanguageModelPipelineId) String() string {
 func (*LanguageModelPipelineId) ProtoMessage() {}
 
 func (x *LanguageModelPipelineId) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[70]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6699,7 +6955,7 @@ func (x *LanguageModelPipelineId) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LanguageModelPipelineId.ProtoReflect.Descriptor instead.
 func (*LanguageModelPipelineId) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{70}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *LanguageModelPipelineId) GetPipelineId() string {
@@ -6716,7 +6972,7 @@ func (x *LanguageModelPipelineId) GetModelNames() []string {
 	return nil
 }
 
-// <p>ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.</p>
+// ListS2tLanguageModelsResponse is used to return the available language models for specified pipelines.
 type ListS2TLanguageModelsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Response is a list of <code>LanguageModelPipelineId</code>, where each element contains a pipeline ID and its associated
@@ -6730,7 +6986,7 @@ type ListS2TLanguageModelsResponse struct {
 
 func (x *ListS2TLanguageModelsResponse) Reset() {
 	*x = ListS2TLanguageModelsResponse{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[71]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6742,7 +6998,7 @@ func (x *ListS2TLanguageModelsResponse) String() string {
 func (*ListS2TLanguageModelsResponse) ProtoMessage() {}
 
 func (x *ListS2TLanguageModelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[71]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6755,7 +7011,7 @@ func (x *ListS2TLanguageModelsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListS2TLanguageModelsResponse.ProtoReflect.Descriptor instead.
 func (*ListS2TLanguageModelsResponse) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{71}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *ListS2TLanguageModelsResponse) GetLmPipelineIds() []*LanguageModelPipelineId {
@@ -6765,7 +7021,7 @@ func (x *ListS2TLanguageModelsResponse) GetLmPipelineIds() []*LanguageModelPipel
 	return nil
 }
 
-// <p>CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.</p>
+// CreateUserLanguageModelRequest is used to request the creation of a new user-specific language model.
 type CreateUserLanguageModelRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Name of the language model to create. Example: &quot;user_lm_1&quot;
@@ -6776,7 +7032,7 @@ type CreateUserLanguageModelRequest struct {
 
 func (x *CreateUserLanguageModelRequest) Reset() {
 	*x = CreateUserLanguageModelRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[72]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6788,7 +7044,7 @@ func (x *CreateUserLanguageModelRequest) String() string {
 func (*CreateUserLanguageModelRequest) ProtoMessage() {}
 
 func (x *CreateUserLanguageModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[72]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6801,7 +7057,7 @@ func (x *CreateUserLanguageModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserLanguageModelRequest.ProtoReflect.Descriptor instead.
 func (*CreateUserLanguageModelRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{72}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *CreateUserLanguageModelRequest) GetLanguageModelName() string {
@@ -6811,7 +7067,7 @@ func (x *CreateUserLanguageModelRequest) GetLanguageModelName() string {
 	return ""
 }
 
-// <p>DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.</p>
+// DeleteUserLanguageModelRequest is used to request the deletion of a user-specific language model.
 type DeleteUserLanguageModelRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Name of the language model to delete. Example: &quot;user_lm_1&quot;
@@ -6822,7 +7078,7 @@ type DeleteUserLanguageModelRequest struct {
 
 func (x *DeleteUserLanguageModelRequest) Reset() {
 	*x = DeleteUserLanguageModelRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[73]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6834,7 +7090,7 @@ func (x *DeleteUserLanguageModelRequest) String() string {
 func (*DeleteUserLanguageModelRequest) ProtoMessage() {}
 
 func (x *DeleteUserLanguageModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[73]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6847,7 +7103,7 @@ func (x *DeleteUserLanguageModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteUserLanguageModelRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserLanguageModelRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{73}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *DeleteUserLanguageModelRequest) GetLanguageModelName() string {
@@ -6857,7 +7113,7 @@ func (x *DeleteUserLanguageModelRequest) GetLanguageModelName() string {
 	return ""
 }
 
-// <p>AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.</p>
+// AddDataToUserLanguageModelRequest is used to request the addition of data to a user-specific language model.
 type AddDataToUserLanguageModelRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Name of the language model to which to add data. Example: &quot;user_lm_1&quot;
@@ -6871,7 +7127,7 @@ type AddDataToUserLanguageModelRequest struct {
 
 func (x *AddDataToUserLanguageModelRequest) Reset() {
 	*x = AddDataToUserLanguageModelRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[74]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6883,7 +7139,7 @@ func (x *AddDataToUserLanguageModelRequest) String() string {
 func (*AddDataToUserLanguageModelRequest) ProtoMessage() {}
 
 func (x *AddDataToUserLanguageModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[74]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6896,7 +7152,7 @@ func (x *AddDataToUserLanguageModelRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AddDataToUserLanguageModelRequest.ProtoReflect.Descriptor instead.
 func (*AddDataToUserLanguageModelRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{74}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *AddDataToUserLanguageModelRequest) GetLanguageModelName() string {
@@ -6913,7 +7169,7 @@ func (x *AddDataToUserLanguageModelRequest) GetZippedData() []byte {
 	return nil
 }
 
-// <p>TrainUserLanguageModelRequest is used to request the training of a user-specific language model.</p>
+// TrainUserLanguageModelRequest is used to request the training of a user-specific language model.
 type TrainUserLanguageModelRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Name of the language model to train. Example: &quot;user_lm_1&quot;
@@ -6926,7 +7182,7 @@ type TrainUserLanguageModelRequest struct {
 
 func (x *TrainUserLanguageModelRequest) Reset() {
 	*x = TrainUserLanguageModelRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[75]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6938,7 +7194,7 @@ func (x *TrainUserLanguageModelRequest) String() string {
 func (*TrainUserLanguageModelRequest) ProtoMessage() {}
 
 func (x *TrainUserLanguageModelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[75]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6951,7 +7207,7 @@ func (x *TrainUserLanguageModelRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TrainUserLanguageModelRequest.ProtoReflect.Descriptor instead.
 func (*TrainUserLanguageModelRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{75}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *TrainUserLanguageModelRequest) GetLanguageModelName() string {
@@ -6968,8 +7224,9 @@ func (x *TrainUserLanguageModelRequest) GetOrder() int64 {
 	return 0
 }
 
-// <p>The request message for <code>ListS2tNormalizationPipelines</code>.</p>
-// <p>Filter pipelines by attributes in request.</p>
+// The request message for <code>ListS2tNormalizationPipelines</code>.
+//
+// Filter pipelines by attributes in request.
 type ListS2TNormalizationPipelinesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Optional. Define the language.
@@ -6980,7 +7237,7 @@ type ListS2TNormalizationPipelinesRequest struct {
 
 func (x *ListS2TNormalizationPipelinesRequest) Reset() {
 	*x = ListS2TNormalizationPipelinesRequest{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[76]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6992,7 +7249,7 @@ func (x *ListS2TNormalizationPipelinesRequest) String() string {
 func (*ListS2TNormalizationPipelinesRequest) ProtoMessage() {}
 
 func (x *ListS2TNormalizationPipelinesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[76]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7005,7 +7262,7 @@ func (x *ListS2TNormalizationPipelinesRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListS2TNormalizationPipelinesRequest.ProtoReflect.Descriptor instead.
 func (*ListS2TNormalizationPipelinesRequest) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{76}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *ListS2TNormalizationPipelinesRequest) GetLanguage() string {
@@ -7015,7 +7272,7 @@ func (x *ListS2TNormalizationPipelinesRequest) GetLanguage() string {
 	return ""
 }
 
-// <p>The response message for <code>ListS2tNormalizationPipelines</code>.</p>
+// The response message for <code>ListS2tNormalizationPipelines</code>.
 type ListS2TNormalizationPipelinesResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Required. Representation of a list of normalization pipelines configurations.
@@ -7028,7 +7285,7 @@ type ListS2TNormalizationPipelinesResponse struct {
 
 func (x *ListS2TNormalizationPipelinesResponse) Reset() {
 	*x = ListS2TNormalizationPipelinesResponse{}
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[77]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7040,7 +7297,7 @@ func (x *ListS2TNormalizationPipelinesResponse) String() string {
 func (*ListS2TNormalizationPipelinesResponse) ProtoMessage() {}
 
 func (x *ListS2TNormalizationPipelinesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[77]
+	mi := &file_ondewo_s2t_speech_to_text_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7053,7 +7310,7 @@ func (x *ListS2TNormalizationPipelinesResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListS2TNormalizationPipelinesResponse.ProtoReflect.Descriptor instead.
 func (*ListS2TNormalizationPipelinesResponse) Descriptor() ([]byte, []int) {
-	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{77}
+	return file_ondewo_s2t_speech_to_text_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *ListS2TNormalizationPipelinesResponse) GetS2TNormalizationPipelines() []string {
@@ -7137,7 +7394,7 @@ const file_ondewo_s2t_speech_to_text_proto_rawDesc = "" +
 	"\x1ause_fast_transcription_api\x18\x01 \x01(\bH\x00R\x17useFastTranscriptionApi\x88\x01\x01\x12@\n" +
 	"\x1ause_detailed_output_format\x18\x02 \x01(\bH\x01R\x17useDetailedOutputFormat\x88\x01\x01B\x1d\n" +
 	"\x1b_use_fast_transcription_apiB\x1d\n" +
-	"\x1b_use_detailed_output_format\"\xb4\x04\n" +
+	"\x1b_use_detailed_output_format\"\xe8\x04\n" +
 	"\x1aTranscriptionReturnOptions\x123\n" +
 	"\x16return_start_of_speech\x18\x01 \x01(\bR\x13returnStartOfSpeech\x12!\n" +
 	"\freturn_audio\x18\x02 \x01(\bR\vreturnAudio\x126\n" +
@@ -7147,7 +7404,9 @@ const file_ondewo_s2t_speech_to_text_proto_rawDesc = "" +
 	"\x18return_alternative_words\x18\x06 \x01(\bR\x16returnAlternativeWords\x12=\n" +
 	"\x1breturn_alternative_words_nr\x18\a \x01(\x05R\x18returnAlternativeWordsNr\x12,\n" +
 	"\x12return_word_timing\x18\b \x01(\bR\x10returnWordTiming\x12B\n" +
-	"\x1ereturn_end_of_speech_candidate\x18\t \x01(\bR\x1areturnEndOfSpeechCandidate\"\xc8\x03\n" +
+	"\x1ereturn_end_of_speech_candidate\x18\t \x01(\bR\x1areturnEndOfSpeechCandidate\x122\n" +
+	"\x15return_turn_decisions\x18\n" +
+	" \x01(\bR\x13returnTurnDecisions\"\xc8\x03\n" +
 	"\x19UtteranceDetectionOptions\x122\n" +
 	"\x14transcribe_not_final\x18\x01 \x01(\bH\x00R\x12transcribeNotFinal\x12,\n" +
 	"\x12next_chunk_timeout\x18\x02 \x01(\x02R\x10nextChunkTimeout\x12I\n" +
@@ -7197,7 +7456,7 @@ const file_ondewo_s2t_speech_to_text_proto_rawDesc = "" +
 	"\rend_of_stream\x18\x02 \x01(\bR\vendOfStream\x12;\n" +
 	"\x06config\x18\x03 \x01(\v2#.ondewo.s2t.TranscribeRequestConfigR\x06config\x12\x1d\n" +
 	"\n" +
-	"mute_audio\x18\x04 \x01(\bR\tmuteAudio\"\x8e\x03\n" +
+	"mute_audio\x18\x04 \x01(\bR\tmuteAudio\"\xcd\x03\n" +
 	"\x18TranscribeStreamResponse\x12A\n" +
 	"\x0etranscriptions\x18\x01 \x03(\v2\x19.ondewo.s2t.TranscriptionR\x0etranscriptions\x12\x12\n" +
 	"\x04time\x18\x02 \x01(\x02R\x04time\x12\x14\n" +
@@ -7208,8 +7467,39 @@ const file_ondewo_s2t_speech_to_text_proto_rawDesc = "" +
 	"\n" +
 	"audio_uuid\x18\a \x01(\tR\taudioUuid\x125\n" +
 	"\x17end_of_speech_candidate\x18\t \x01(\bR\x14endOfSpeechCandidate\x12=\n" +
+	"\rturn_decision\x18\n" +
+	" \x01(\v2\x18.ondewo.s2t.TurnDecisionR\fturnDecision\x12=\n" +
 	"\x06config\x18\b \x01(\v2#.ondewo.s2t.TranscribeRequestConfigH\x00R\x06configB\x0e\n" +
-	"\foneof_config\"s\n" +
+	"\foneof_config\"\xb8\a\n" +
+	"\fTurnDecision\x12:\n" +
+	"\aoutcome\x18\x01 \x01(\x0e2 .ondewo.s2t.TurnDecision.OutcomeR\aoutcome\x12J\n" +
+	"\rturn_detector\x18\x02 \x01(\x0e2%.ondewo.s2t.TurnDecision.TurnDetectorR\fturnDetector\x12:\n" +
+	"\x17end_of_turn_probability\x18\x03 \x01(\x02H\x00R\x14endOfTurnProbability\x88\x01\x01\x12M\n" +
+	"!end_of_turn_probability_threshold\x18\x04 \x01(\x02H\x01R\x1dendOfTurnProbabilityThreshold\x88\x01\x01\x12'\n" +
+	"\x0fsilence_seconds\x18\x05 \x01(\x02R\x0esilenceSeconds\"\xce\x02\n" +
+	"\aOutcome\x12\x17\n" +
+	"\x13OUTCOME_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14OUTCOME_NOT_FINISHED\x10\x01\x12\x16\n" +
+	"\x12OUTCOME_NO_VERDICT\x10\x02\x12\x1b\n" +
+	"\x17OUTCOME_DICTATION_GUARD\x10\x03\x12\x1a\n" +
+	"\x16OUTCOME_HOLD_UNCERTAIN\x10\x04\x12\x1a\n" +
+	"\x16OUTCOME_HOLD_MIN_DELAY\x10\x05\x12\x14\n" +
+	"\x10OUTCOME_FINISHED\x10\x06\x12\x18\n" +
+	"\x14OUTCOME_HOLD_ELAPSED\x10\a\x12\x19\n" +
+	"\x15OUTCOME_SILENCE_LIMIT\x10\b\x12\x19\n" +
+	"\x15OUTCOME_END_OF_SPEECH\x10\t\x12\"\n" +
+	"\x1eOUTCOME_MAX_UTTERANCE_DURATION\x10\n" +
+	"\x12\x19\n" +
+	"\x15OUTCOME_END_OF_STREAM\x10\v\"\xd8\x01\n" +
+	"\fTurnDetector\x12\x1d\n" +
+	"\x19TURN_DETECTOR_UNSPECIFIED\x10\x00\x12\x1a\n" +
+	"\x16TURN_DETECTOR_CHAT_LLM\x10\x01\x12&\n" +
+	"\"TURN_DETECTOR_END_OF_UTTERANCE_LLM\x10\x02\x12\x1b\n" +
+	"\x17TURN_DETECTOR_ONDEWO_DE\x10\x03\x12\"\n" +
+	"\x1eTURN_DETECTOR_ONDEWO_DE_FUSION\x10\x04\x12$\n" +
+	" TURN_DETECTOR_PIPECAT_SMART_TURN\x10\x05B\x1a\n" +
+	"\x18_end_of_turn_probabilityB$\n" +
+	"\"_end_of_turn_probability_threshold\"s\n" +
 	"\x15TranscribeFileRequest\x12\x1d\n" +
 	"\n" +
 	"audio_file\x18\x01 \x01(\fR\taudioFile\x12;\n" +
@@ -7757,8 +8047,8 @@ func file_ondewo_s2t_speech_to_text_proto_rawDescGZIP() []byte {
 	return file_ondewo_s2t_speech_to_text_proto_rawDescData
 }
 
-var file_ondewo_s2t_speech_to_text_proto_enumTypes = make([]protoimpl.EnumInfo, 8)
-var file_ondewo_s2t_speech_to_text_proto_msgTypes = make([]protoimpl.MessageInfo, 80)
+var file_ondewo_s2t_speech_to_text_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
+var file_ondewo_s2t_speech_to_text_proto_msgTypes = make([]protoimpl.MessageInfo, 81)
 var file_ondewo_s2t_speech_to_text_proto_goTypes = []any{
 	(Decoding)(0),                                           // 0: ondewo.s2t.Decoding
 	(InferenceBackend)(0),                                   // 1: ondewo.s2t.InferenceBackend
@@ -7767,228 +8057,234 @@ var file_ondewo_s2t_speech_to_text_proto_goTypes = []any{
 	(ReasoningEffort)(0),                                    // 4: ondewo.s2t.ReasoningEffort
 	(VadMethod)(0),                                          // 5: ondewo.s2t.VadMethod
 	(TsdMethod)(0),                                          // 6: ondewo.s2t.TsdMethod
-	(TurnDetectionContextTurn_Role)(0),                      // 7: ondewo.s2t.TurnDetectionContextTurn.Role
-	(*TranscribeRequestConfig)(nil),                         // 8: ondewo.s2t.TranscribeRequestConfig
-	(*S2TCloudProviderConfig)(nil),                          // 9: ondewo.s2t.S2tCloudProviderConfig
-	(*S2TCloudProviderConfigAmazon)(nil),                    // 10: ondewo.s2t.S2tCloudProviderConfigAmazon
-	(*S2TCloudProviderConfigDeepgram)(nil),                  // 11: ondewo.s2t.S2tCloudProviderConfigDeepgram
-	(*S2TCloudProviderConfigGoogle)(nil),                    // 12: ondewo.s2t.S2tCloudProviderConfigGoogle
-	(*S2TCloudProviderConfigMicrosoft)(nil),                 // 13: ondewo.s2t.S2tCloudProviderConfigMicrosoft
-	(*TranscriptionReturnOptions)(nil),                      // 14: ondewo.s2t.TranscriptionReturnOptions
-	(*UtteranceDetectionOptions)(nil),                       // 15: ondewo.s2t.UtteranceDetectionOptions
-	(*PostProcessingOptions)(nil),                           // 16: ondewo.s2t.PostProcessingOptions
-	(*Transcription)(nil),                                   // 17: ondewo.s2t.Transcription
-	(*TranscriptionAlternative)(nil),                        // 18: ondewo.s2t.TranscriptionAlternative
-	(*WordDetail)(nil),                                      // 19: ondewo.s2t.WordDetail
-	(*WordAlternative)(nil),                                 // 20: ondewo.s2t.WordAlternative
-	(*TranscribeStreamRequest)(nil),                         // 21: ondewo.s2t.TranscribeStreamRequest
-	(*TranscribeStreamResponse)(nil),                        // 22: ondewo.s2t.TranscribeStreamResponse
-	(*TranscribeFileRequest)(nil),                           // 23: ondewo.s2t.TranscribeFileRequest
-	(*TranscribeFileResponse)(nil),                          // 24: ondewo.s2t.TranscribeFileResponse
-	(*S2TPipelineId)(nil),                                   // 25: ondewo.s2t.S2tPipelineId
-	(*ListS2TPipelinesRequest)(nil),                         // 26: ondewo.s2t.ListS2tPipelinesRequest
-	(*ListS2TPipelinesResponse)(nil),                        // 27: ondewo.s2t.ListS2tPipelinesResponse
-	(*ListS2TLanguagesRequest)(nil),                         // 28: ondewo.s2t.ListS2tLanguagesRequest
-	(*ListS2TLanguagesResponse)(nil),                        // 29: ondewo.s2t.ListS2tLanguagesResponse
-	(*ListS2TDomainsRequest)(nil),                           // 30: ondewo.s2t.ListS2tDomainsRequest
-	(*ListS2TDomainsResponse)(nil),                          // 31: ondewo.s2t.ListS2tDomainsResponse
-	(*S2TGetServiceInfoResponse)(nil),                       // 32: ondewo.s2t.S2tGetServiceInfoResponse
-	(*Speech2TextConfig)(nil),                               // 33: ondewo.s2t.Speech2TextConfig
-	(*S2TDescription)(nil),                                  // 34: ondewo.s2t.S2tDescription
-	(*S2TInference)(nil),                                    // 35: ondewo.s2t.S2tInference
-	(*AcousticModels)(nil),                                  // 36: ondewo.s2t.AcousticModels
-	(*S2TCloudServiceAmazon)(nil),                           // 37: ondewo.s2t.S2tCloudServiceAmazon
-	(*S2TCloudServiceDeepgram)(nil),                         // 38: ondewo.s2t.S2tCloudServiceDeepgram
-	(*S2TCloudServiceGoogle)(nil),                           // 39: ondewo.s2t.S2tCloudServiceGoogle
-	(*S2TCloudServiceMicrosoft)(nil),                        // 40: ondewo.s2t.S2tCloudServiceMicrosoft
-	(*Whisper)(nil),                                         // 41: ondewo.s2t.Whisper
-	(*WhisperTriton)(nil),                                   // 42: ondewo.s2t.WhisperTriton
-	(*Wav2Vec)(nil),                                         // 43: ondewo.s2t.Wav2Vec
-	(*Wav2VecTriton)(nil),                                   // 44: ondewo.s2t.Wav2VecTriton
-	(*Parakeet)(nil),                                        // 45: ondewo.s2t.Parakeet
-	(*PtFiles)(nil),                                         // 46: ondewo.s2t.PtFiles
-	(*CkptFile)(nil),                                        // 47: ondewo.s2t.CkptFile
-	(*LanguageModels)(nil),                                  // 48: ondewo.s2t.LanguageModels
-	(*StreamingServer)(nil),                                 // 49: ondewo.s2t.StreamingServer
-	(*StreamingSpeechRecognition)(nil),                      // 50: ondewo.s2t.StreamingSpeechRecognition
-	(*TurnDetectionOptions)(nil),                            // 51: ondewo.s2t.TurnDetectionOptions
-	(*TurnDetectionChatLlmOptions)(nil),                     // 52: ondewo.s2t.TurnDetectionChatLlmOptions
-	(*TurnDetectionEndOfUtteranceLlmOptions)(nil),           // 53: ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions
-	(*TurnDetectionOndewoDeOptions)(nil),                    // 54: ondewo.s2t.TurnDetectionOndewoDeOptions
-	(*TurnDetectionOndewoDeFusionOptions)(nil),              // 55: ondewo.s2t.TurnDetectionOndewoDeFusionOptions
-	(*TurnDetectionPipecatSmartTurnOptions)(nil),            // 56: ondewo.s2t.TurnDetectionPipecatSmartTurnOptions
-	(*TurnDetectionConversationContext)(nil),                // 57: ondewo.s2t.TurnDetectionConversationContext
-	(*TurnDetectionContextTurn)(nil),                        // 58: ondewo.s2t.TurnDetectionContextTurn
-	(*TurnDetectionHoldBands)(nil),                          // 59: ondewo.s2t.TurnDetectionHoldBands
-	(*TurnDetectionHoldBand)(nil),                           // 60: ondewo.s2t.TurnDetectionHoldBand
-	(*OpenaiLlmOptions)(nil),                                // 61: ondewo.s2t.OpenaiLlmOptions
-	(*VoiceActivityDetection)(nil),                          // 62: ondewo.s2t.VoiceActivityDetection
-	(*Pyannote)(nil),                                        // 63: ondewo.s2t.Pyannote
-	(*Silero)(nil),                                          // 64: ondewo.s2t.Silero
-	(*WespeakerTsd)(nil),                                    // 65: ondewo.s2t.WespeakerTsd
-	(*PostProcessing)(nil),                                  // 66: ondewo.s2t.PostProcessing
-	(*PostProcessors)(nil),                                  // 67: ondewo.s2t.PostProcessors
-	(*SymSpell)(nil),                                        // 68: ondewo.s2t.SymSpell
-	(*S2TNormalization)(nil),                                // 69: ondewo.s2t.S2tNormalization
-	(*S2TLlmPostProcessing)(nil),                            // 70: ondewo.s2t.S2tLlmPostProcessing
-	(*S2TLlmPostProcessingTranslationOptions)(nil),          // 71: ondewo.s2t.S2tLlmPostProcessingTranslationOptions
-	(*S2TLlmPostProcessingInverseNormalizationOptions)(nil), // 72: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions
-	(*S2TLlmPostProcessingNormalizationOptions)(nil),        // 73: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions
-	(*S2TLlmPostProcessingSummarizationOptions)(nil),        // 74: ondewo.s2t.S2tLlmPostProcessingSummarizationOptions
-	(*S2TLlmPostProcessingSubTaskOptions)(nil),              // 75: ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	(*Logging)(nil),                                         // 76: ondewo.s2t.Logging
-	(*ListS2TLanguageModelsRequest)(nil),                    // 77: ondewo.s2t.ListS2tLanguageModelsRequest
-	(*LanguageModelPipelineId)(nil),                         // 78: ondewo.s2t.LanguageModelPipelineId
-	(*ListS2TLanguageModelsResponse)(nil),                   // 79: ondewo.s2t.ListS2tLanguageModelsResponse
-	(*CreateUserLanguageModelRequest)(nil),                  // 80: ondewo.s2t.CreateUserLanguageModelRequest
-	(*DeleteUserLanguageModelRequest)(nil),                  // 81: ondewo.s2t.DeleteUserLanguageModelRequest
-	(*AddDataToUserLanguageModelRequest)(nil),               // 82: ondewo.s2t.AddDataToUserLanguageModelRequest
-	(*TrainUserLanguageModelRequest)(nil),                   // 83: ondewo.s2t.TrainUserLanguageModelRequest
-	(*ListS2TNormalizationPipelinesRequest)(nil),            // 84: ondewo.s2t.ListS2tNormalizationPipelinesRequest
-	(*ListS2TNormalizationPipelinesResponse)(nil),           // 85: ondewo.s2t.ListS2tNormalizationPipelinesResponse
-	nil,                     // 86: ondewo.s2t.OpenaiLlmOptions.DefaultHeadersEntry
-	nil,                     // 87: ondewo.s2t.OpenaiLlmOptions.LogitBiasEntry
-	(*structpb.Struct)(nil), // 88: google.protobuf.Struct
-	(*emptypb.Empty)(nil),   // 89: google.protobuf.Empty
+	(TurnDecision_Outcome)(0),                               // 7: ondewo.s2t.TurnDecision.Outcome
+	(TurnDecision_TurnDetector)(0),                          // 8: ondewo.s2t.TurnDecision.TurnDetector
+	(TurnDetectionContextTurn_Role)(0),                      // 9: ondewo.s2t.TurnDetectionContextTurn.Role
+	(*TranscribeRequestConfig)(nil),                         // 10: ondewo.s2t.TranscribeRequestConfig
+	(*S2TCloudProviderConfig)(nil),                          // 11: ondewo.s2t.S2tCloudProviderConfig
+	(*S2TCloudProviderConfigAmazon)(nil),                    // 12: ondewo.s2t.S2tCloudProviderConfigAmazon
+	(*S2TCloudProviderConfigDeepgram)(nil),                  // 13: ondewo.s2t.S2tCloudProviderConfigDeepgram
+	(*S2TCloudProviderConfigGoogle)(nil),                    // 14: ondewo.s2t.S2tCloudProviderConfigGoogle
+	(*S2TCloudProviderConfigMicrosoft)(nil),                 // 15: ondewo.s2t.S2tCloudProviderConfigMicrosoft
+	(*TranscriptionReturnOptions)(nil),                      // 16: ondewo.s2t.TranscriptionReturnOptions
+	(*UtteranceDetectionOptions)(nil),                       // 17: ondewo.s2t.UtteranceDetectionOptions
+	(*PostProcessingOptions)(nil),                           // 18: ondewo.s2t.PostProcessingOptions
+	(*Transcription)(nil),                                   // 19: ondewo.s2t.Transcription
+	(*TranscriptionAlternative)(nil),                        // 20: ondewo.s2t.TranscriptionAlternative
+	(*WordDetail)(nil),                                      // 21: ondewo.s2t.WordDetail
+	(*WordAlternative)(nil),                                 // 22: ondewo.s2t.WordAlternative
+	(*TranscribeStreamRequest)(nil),                         // 23: ondewo.s2t.TranscribeStreamRequest
+	(*TranscribeStreamResponse)(nil),                        // 24: ondewo.s2t.TranscribeStreamResponse
+	(*TurnDecision)(nil),                                    // 25: ondewo.s2t.TurnDecision
+	(*TranscribeFileRequest)(nil),                           // 26: ondewo.s2t.TranscribeFileRequest
+	(*TranscribeFileResponse)(nil),                          // 27: ondewo.s2t.TranscribeFileResponse
+	(*S2TPipelineId)(nil),                                   // 28: ondewo.s2t.S2tPipelineId
+	(*ListS2TPipelinesRequest)(nil),                         // 29: ondewo.s2t.ListS2tPipelinesRequest
+	(*ListS2TPipelinesResponse)(nil),                        // 30: ondewo.s2t.ListS2tPipelinesResponse
+	(*ListS2TLanguagesRequest)(nil),                         // 31: ondewo.s2t.ListS2tLanguagesRequest
+	(*ListS2TLanguagesResponse)(nil),                        // 32: ondewo.s2t.ListS2tLanguagesResponse
+	(*ListS2TDomainsRequest)(nil),                           // 33: ondewo.s2t.ListS2tDomainsRequest
+	(*ListS2TDomainsResponse)(nil),                          // 34: ondewo.s2t.ListS2tDomainsResponse
+	(*S2TGetServiceInfoResponse)(nil),                       // 35: ondewo.s2t.S2tGetServiceInfoResponse
+	(*Speech2TextConfig)(nil),                               // 36: ondewo.s2t.Speech2TextConfig
+	(*S2TDescription)(nil),                                  // 37: ondewo.s2t.S2tDescription
+	(*S2TInference)(nil),                                    // 38: ondewo.s2t.S2tInference
+	(*AcousticModels)(nil),                                  // 39: ondewo.s2t.AcousticModels
+	(*S2TCloudServiceAmazon)(nil),                           // 40: ondewo.s2t.S2tCloudServiceAmazon
+	(*S2TCloudServiceDeepgram)(nil),                         // 41: ondewo.s2t.S2tCloudServiceDeepgram
+	(*S2TCloudServiceGoogle)(nil),                           // 42: ondewo.s2t.S2tCloudServiceGoogle
+	(*S2TCloudServiceMicrosoft)(nil),                        // 43: ondewo.s2t.S2tCloudServiceMicrosoft
+	(*Whisper)(nil),                                         // 44: ondewo.s2t.Whisper
+	(*WhisperTriton)(nil),                                   // 45: ondewo.s2t.WhisperTriton
+	(*Wav2Vec)(nil),                                         // 46: ondewo.s2t.Wav2Vec
+	(*Wav2VecTriton)(nil),                                   // 47: ondewo.s2t.Wav2VecTriton
+	(*Parakeet)(nil),                                        // 48: ondewo.s2t.Parakeet
+	(*PtFiles)(nil),                                         // 49: ondewo.s2t.PtFiles
+	(*CkptFile)(nil),                                        // 50: ondewo.s2t.CkptFile
+	(*LanguageModels)(nil),                                  // 51: ondewo.s2t.LanguageModels
+	(*StreamingServer)(nil),                                 // 52: ondewo.s2t.StreamingServer
+	(*StreamingSpeechRecognition)(nil),                      // 53: ondewo.s2t.StreamingSpeechRecognition
+	(*TurnDetectionOptions)(nil),                            // 54: ondewo.s2t.TurnDetectionOptions
+	(*TurnDetectionChatLlmOptions)(nil),                     // 55: ondewo.s2t.TurnDetectionChatLlmOptions
+	(*TurnDetectionEndOfUtteranceLlmOptions)(nil),           // 56: ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions
+	(*TurnDetectionOndewoDeOptions)(nil),                    // 57: ondewo.s2t.TurnDetectionOndewoDeOptions
+	(*TurnDetectionOndewoDeFusionOptions)(nil),              // 58: ondewo.s2t.TurnDetectionOndewoDeFusionOptions
+	(*TurnDetectionPipecatSmartTurnOptions)(nil),            // 59: ondewo.s2t.TurnDetectionPipecatSmartTurnOptions
+	(*TurnDetectionConversationContext)(nil),                // 60: ondewo.s2t.TurnDetectionConversationContext
+	(*TurnDetectionContextTurn)(nil),                        // 61: ondewo.s2t.TurnDetectionContextTurn
+	(*TurnDetectionHoldBands)(nil),                          // 62: ondewo.s2t.TurnDetectionHoldBands
+	(*TurnDetectionHoldBand)(nil),                           // 63: ondewo.s2t.TurnDetectionHoldBand
+	(*OpenaiLlmOptions)(nil),                                // 64: ondewo.s2t.OpenaiLlmOptions
+	(*VoiceActivityDetection)(nil),                          // 65: ondewo.s2t.VoiceActivityDetection
+	(*Pyannote)(nil),                                        // 66: ondewo.s2t.Pyannote
+	(*Silero)(nil),                                          // 67: ondewo.s2t.Silero
+	(*WespeakerTsd)(nil),                                    // 68: ondewo.s2t.WespeakerTsd
+	(*PostProcessing)(nil),                                  // 69: ondewo.s2t.PostProcessing
+	(*PostProcessors)(nil),                                  // 70: ondewo.s2t.PostProcessors
+	(*SymSpell)(nil),                                        // 71: ondewo.s2t.SymSpell
+	(*S2TNormalization)(nil),                                // 72: ondewo.s2t.S2tNormalization
+	(*S2TLlmPostProcessing)(nil),                            // 73: ondewo.s2t.S2tLlmPostProcessing
+	(*S2TLlmPostProcessingTranslationOptions)(nil),          // 74: ondewo.s2t.S2tLlmPostProcessingTranslationOptions
+	(*S2TLlmPostProcessingInverseNormalizationOptions)(nil), // 75: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions
+	(*S2TLlmPostProcessingNormalizationOptions)(nil),        // 76: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions
+	(*S2TLlmPostProcessingSummarizationOptions)(nil),        // 77: ondewo.s2t.S2tLlmPostProcessingSummarizationOptions
+	(*S2TLlmPostProcessingSubTaskOptions)(nil),              // 78: ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	(*Logging)(nil),                                         // 79: ondewo.s2t.Logging
+	(*ListS2TLanguageModelsRequest)(nil),                    // 80: ondewo.s2t.ListS2tLanguageModelsRequest
+	(*LanguageModelPipelineId)(nil),                         // 81: ondewo.s2t.LanguageModelPipelineId
+	(*ListS2TLanguageModelsResponse)(nil),                   // 82: ondewo.s2t.ListS2tLanguageModelsResponse
+	(*CreateUserLanguageModelRequest)(nil),                  // 83: ondewo.s2t.CreateUserLanguageModelRequest
+	(*DeleteUserLanguageModelRequest)(nil),                  // 84: ondewo.s2t.DeleteUserLanguageModelRequest
+	(*AddDataToUserLanguageModelRequest)(nil),               // 85: ondewo.s2t.AddDataToUserLanguageModelRequest
+	(*TrainUserLanguageModelRequest)(nil),                   // 86: ondewo.s2t.TrainUserLanguageModelRequest
+	(*ListS2TNormalizationPipelinesRequest)(nil),            // 87: ondewo.s2t.ListS2tNormalizationPipelinesRequest
+	(*ListS2TNormalizationPipelinesResponse)(nil),           // 88: ondewo.s2t.ListS2tNormalizationPipelinesResponse
+	nil,                     // 89: ondewo.s2t.OpenaiLlmOptions.DefaultHeadersEntry
+	nil,                     // 90: ondewo.s2t.OpenaiLlmOptions.LogitBiasEntry
+	(*structpb.Struct)(nil), // 91: google.protobuf.Struct
+	(*emptypb.Empty)(nil),   // 92: google.protobuf.Empty
 }
 var file_ondewo_s2t_speech_to_text_proto_depIdxs = []int32{
 	0,   // 0: ondewo.s2t.TranscribeRequestConfig.decoding:type_name -> ondewo.s2t.Decoding
-	16,  // 1: ondewo.s2t.TranscribeRequestConfig.post_processing:type_name -> ondewo.s2t.PostProcessingOptions
-	15,  // 2: ondewo.s2t.TranscribeRequestConfig.utterance_detection:type_name -> ondewo.s2t.UtteranceDetectionOptions
-	63,  // 3: ondewo.s2t.TranscribeRequestConfig.pyannote:type_name -> ondewo.s2t.Pyannote
-	14,  // 4: ondewo.s2t.TranscribeRequestConfig.return_options:type_name -> ondewo.s2t.TranscriptionReturnOptions
-	88,  // 5: ondewo.s2t.TranscribeRequestConfig.s2t_service_config:type_name -> google.protobuf.Struct
-	9,   // 6: ondewo.s2t.TranscribeRequestConfig.s2t_cloud_provider_config:type_name -> ondewo.s2t.S2tCloudProviderConfig
-	10,  // 7: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_amazon:type_name -> ondewo.s2t.S2tCloudProviderConfigAmazon
-	11,  // 8: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_deepgram:type_name -> ondewo.s2t.S2tCloudProviderConfigDeepgram
-	12,  // 9: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_google:type_name -> ondewo.s2t.S2tCloudProviderConfigGoogle
-	13,  // 10: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_microsoft:type_name -> ondewo.s2t.S2tCloudProviderConfigMicrosoft
-	51,  // 11: ondewo.s2t.UtteranceDetectionOptions.turn_detection:type_name -> ondewo.s2t.TurnDetectionOptions
-	66,  // 12: ondewo.s2t.PostProcessingOptions.config:type_name -> ondewo.s2t.PostProcessing
-	19,  // 13: ondewo.s2t.Transcription.words:type_name -> ondewo.s2t.WordDetail
-	18,  // 14: ondewo.s2t.Transcription.alternatives:type_name -> ondewo.s2t.TranscriptionAlternative
-	19,  // 15: ondewo.s2t.TranscriptionAlternative.words:type_name -> ondewo.s2t.WordDetail
-	20,  // 16: ondewo.s2t.WordDetail.word_alternatives:type_name -> ondewo.s2t.WordAlternative
-	8,   // 17: ondewo.s2t.TranscribeStreamRequest.config:type_name -> ondewo.s2t.TranscribeRequestConfig
-	17,  // 18: ondewo.s2t.TranscribeStreamResponse.transcriptions:type_name -> ondewo.s2t.Transcription
-	8,   // 19: ondewo.s2t.TranscribeStreamResponse.config:type_name -> ondewo.s2t.TranscribeRequestConfig
-	8,   // 20: ondewo.s2t.TranscribeFileRequest.config:type_name -> ondewo.s2t.TranscribeRequestConfig
-	17,  // 21: ondewo.s2t.TranscribeFileResponse.transcriptions:type_name -> ondewo.s2t.Transcription
-	33,  // 22: ondewo.s2t.ListS2tPipelinesResponse.pipeline_configs:type_name -> ondewo.s2t.Speech2TextConfig
-	34,  // 23: ondewo.s2t.Speech2TextConfig.description:type_name -> ondewo.s2t.S2tDescription
-	35,  // 24: ondewo.s2t.Speech2TextConfig.inference:type_name -> ondewo.s2t.S2tInference
-	49,  // 25: ondewo.s2t.Speech2TextConfig.streaming_server:type_name -> ondewo.s2t.StreamingServer
-	62,  // 26: ondewo.s2t.Speech2TextConfig.voice_activity_detection:type_name -> ondewo.s2t.VoiceActivityDetection
-	66,  // 27: ondewo.s2t.Speech2TextConfig.post_processing:type_name -> ondewo.s2t.PostProcessing
-	76,  // 28: ondewo.s2t.Speech2TextConfig.logging:type_name -> ondewo.s2t.Logging
-	36,  // 29: ondewo.s2t.S2tInference.acoustic_models:type_name -> ondewo.s2t.AcousticModels
-	48,  // 30: ondewo.s2t.S2tInference.language_models:type_name -> ondewo.s2t.LanguageModels
-	1,   // 31: ondewo.s2t.S2tInference.inference_backend:type_name -> ondewo.s2t.InferenceBackend
-	43,  // 32: ondewo.s2t.AcousticModels.wav2vec:type_name -> ondewo.s2t.Wav2Vec
-	44,  // 33: ondewo.s2t.AcousticModels.wav2vec_triton:type_name -> ondewo.s2t.Wav2VecTriton
-	41,  // 34: ondewo.s2t.AcousticModels.whisper:type_name -> ondewo.s2t.Whisper
-	42,  // 35: ondewo.s2t.AcousticModels.whisper_triton:type_name -> ondewo.s2t.WhisperTriton
-	37,  // 36: ondewo.s2t.AcousticModels.s2t_cloud_service_amazon:type_name -> ondewo.s2t.S2tCloudServiceAmazon
-	38,  // 37: ondewo.s2t.AcousticModels.s2t_cloud_service_deepgram:type_name -> ondewo.s2t.S2tCloudServiceDeepgram
-	39,  // 38: ondewo.s2t.AcousticModels.s2t_cloud_service_google:type_name -> ondewo.s2t.S2tCloudServiceGoogle
-	40,  // 39: ondewo.s2t.AcousticModels.s2t_cloud_service_microsoft:type_name -> ondewo.s2t.S2tCloudServiceMicrosoft
-	45,  // 40: ondewo.s2t.AcousticModels.parakeet:type_name -> ondewo.s2t.Parakeet
-	50,  // 41: ondewo.s2t.StreamingServer.streaming_speech_recognition:type_name -> ondewo.s2t.StreamingSpeechRecognition
-	51,  // 42: ondewo.s2t.StreamingSpeechRecognition.turn_detection:type_name -> ondewo.s2t.TurnDetectionOptions
-	61,  // 43: ondewo.s2t.TurnDetectionOptions.turn_detection_llm_openai_options:type_name -> ondewo.s2t.OpenaiLlmOptions
-	57,  // 44: ondewo.s2t.TurnDetectionOptions.turn_detection_conversation_context:type_name -> ondewo.s2t.TurnDetectionConversationContext
-	52,  // 45: ondewo.s2t.TurnDetectionOptions.turn_detection_chat_llm_options:type_name -> ondewo.s2t.TurnDetectionChatLlmOptions
-	53,  // 46: ondewo.s2t.TurnDetectionOptions.turn_detection_end_of_utterance_llm_options:type_name -> ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions
-	54,  // 47: ondewo.s2t.TurnDetectionOptions.turn_detection_ondewo_de_options:type_name -> ondewo.s2t.TurnDetectionOndewoDeOptions
-	55,  // 48: ondewo.s2t.TurnDetectionOptions.turn_detection_ondewo_de_fusion_options:type_name -> ondewo.s2t.TurnDetectionOndewoDeFusionOptions
-	56,  // 49: ondewo.s2t.TurnDetectionOptions.turn_detection_pipecat_smart_turn_options:type_name -> ondewo.s2t.TurnDetectionPipecatSmartTurnOptions
-	61,  // 50: ondewo.s2t.TurnDetectionChatLlmOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
-	61,  // 51: ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
-	59,  // 52: ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions.turn_detection_hold_bands:type_name -> ondewo.s2t.TurnDetectionHoldBands
-	61,  // 53: ondewo.s2t.TurnDetectionOndewoDeOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
-	61,  // 54: ondewo.s2t.TurnDetectionOndewoDeFusionOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
-	58,  // 55: ondewo.s2t.TurnDetectionConversationContext.turn_detection_context_turns:type_name -> ondewo.s2t.TurnDetectionContextTurn
-	7,   // 56: ondewo.s2t.TurnDetectionContextTurn.role:type_name -> ondewo.s2t.TurnDetectionContextTurn.Role
-	60,  // 57: ondewo.s2t.TurnDetectionHoldBands.turn_detection_hold_bands:type_name -> ondewo.s2t.TurnDetectionHoldBand
-	86,  // 58: ondewo.s2t.OpenaiLlmOptions.default_headers:type_name -> ondewo.s2t.OpenaiLlmOptions.DefaultHeadersEntry
-	88,  // 59: ondewo.s2t.OpenaiLlmOptions.default_query:type_name -> google.protobuf.Struct
-	87,  // 60: ondewo.s2t.OpenaiLlmOptions.logit_bias:type_name -> ondewo.s2t.OpenaiLlmOptions.LogitBiasEntry
-	88,  // 61: ondewo.s2t.OpenaiLlmOptions.metadata:type_name -> google.protobuf.Struct
-	4,   // 62: ondewo.s2t.OpenaiLlmOptions.reasoning_effort:type_name -> ondewo.s2t.ReasoningEffort
-	2,   // 63: ondewo.s2t.OpenaiLlmOptions.service_tier:type_name -> ondewo.s2t.ServiceTier
-	3,   // 64: ondewo.s2t.OpenaiLlmOptions.verbosity:type_name -> ondewo.s2t.Verbosity
-	88,  // 65: ondewo.s2t.OpenaiLlmOptions.extra_headers:type_name -> google.protobuf.Struct
-	88,  // 66: ondewo.s2t.OpenaiLlmOptions.extra_query:type_name -> google.protobuf.Struct
-	88,  // 67: ondewo.s2t.OpenaiLlmOptions.extra_body:type_name -> google.protobuf.Struct
-	63,  // 68: ondewo.s2t.VoiceActivityDetection.pyannote:type_name -> ondewo.s2t.Pyannote
-	64,  // 69: ondewo.s2t.VoiceActivityDetection.silero:type_name -> ondewo.s2t.Silero
-	65,  // 70: ondewo.s2t.VoiceActivityDetection.wespeaker_tsd:type_name -> ondewo.s2t.WespeakerTsd
-	5,   // 71: ondewo.s2t.VoiceActivityDetection.vad_method:type_name -> ondewo.s2t.VadMethod
-	6,   // 72: ondewo.s2t.VoiceActivityDetection.tsd_method:type_name -> ondewo.s2t.TsdMethod
-	67,  // 73: ondewo.s2t.PostProcessing.post_processors:type_name -> ondewo.s2t.PostProcessors
-	68,  // 74: ondewo.s2t.PostProcessors.sym_spell:type_name -> ondewo.s2t.SymSpell
-	69,  // 75: ondewo.s2t.PostProcessors.normalization:type_name -> ondewo.s2t.S2tNormalization
-	70,  // 76: ondewo.s2t.PostProcessors.llm_post_processing:type_name -> ondewo.s2t.S2tLlmPostProcessing
-	61,  // 77: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_openai_options:type_name -> ondewo.s2t.OpenaiLlmOptions
-	75,  // 78: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_casing_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 79: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_punctuation_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 80: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_spelling_correction_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 81: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_semantic_correction_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	71,  // 82: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_translation_options:type_name -> ondewo.s2t.S2tLlmPostProcessingTranslationOptions
-	72,  // 83: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_inverse_normalization_options:type_name -> ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions
-	73,  // 84: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_normalization_options:type_name -> ondewo.s2t.S2tLlmPostProcessingNormalizationOptions
-	74,  // 85: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_summarization_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSummarizationOptions
-	75,  // 86: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_user_prompt_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 87: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.email:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 88: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.phone_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 89: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.date_and_time:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 90: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.credit_card_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 91: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.social_security_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 92: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.time_zone:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 93: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.email:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 94: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.phone_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 95: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.date_and_time:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 96: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.credit_card_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 97: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.social_security_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	75,  // 98: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.time_zone:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
-	78,  // 99: ondewo.s2t.ListS2tLanguageModelsResponse.lm_pipeline_ids:type_name -> ondewo.s2t.LanguageModelPipelineId
-	23,  // 100: ondewo.s2t.Speech2Text.TranscribeFile:input_type -> ondewo.s2t.TranscribeFileRequest
-	21,  // 101: ondewo.s2t.Speech2Text.TranscribeStream:input_type -> ondewo.s2t.TranscribeStreamRequest
-	25,  // 102: ondewo.s2t.Speech2Text.GetS2tPipeline:input_type -> ondewo.s2t.S2tPipelineId
-	33,  // 103: ondewo.s2t.Speech2Text.CreateS2tPipeline:input_type -> ondewo.s2t.Speech2TextConfig
-	25,  // 104: ondewo.s2t.Speech2Text.DeleteS2tPipeline:input_type -> ondewo.s2t.S2tPipelineId
-	33,  // 105: ondewo.s2t.Speech2Text.UpdateS2tPipeline:input_type -> ondewo.s2t.Speech2TextConfig
-	26,  // 106: ondewo.s2t.Speech2Text.ListS2tPipelines:input_type -> ondewo.s2t.ListS2tPipelinesRequest
-	28,  // 107: ondewo.s2t.Speech2Text.ListS2tLanguages:input_type -> ondewo.s2t.ListS2tLanguagesRequest
-	30,  // 108: ondewo.s2t.Speech2Text.ListS2tDomains:input_type -> ondewo.s2t.ListS2tDomainsRequest
-	89,  // 109: ondewo.s2t.Speech2Text.GetServiceInfo:input_type -> google.protobuf.Empty
-	77,  // 110: ondewo.s2t.Speech2Text.ListS2tLanguageModels:input_type -> ondewo.s2t.ListS2tLanguageModelsRequest
-	80,  // 111: ondewo.s2t.Speech2Text.CreateUserLanguageModel:input_type -> ondewo.s2t.CreateUserLanguageModelRequest
-	81,  // 112: ondewo.s2t.Speech2Text.DeleteUserLanguageModel:input_type -> ondewo.s2t.DeleteUserLanguageModelRequest
-	82,  // 113: ondewo.s2t.Speech2Text.AddDataToUserLanguageModel:input_type -> ondewo.s2t.AddDataToUserLanguageModelRequest
-	83,  // 114: ondewo.s2t.Speech2Text.TrainUserLanguageModel:input_type -> ondewo.s2t.TrainUserLanguageModelRequest
-	84,  // 115: ondewo.s2t.Speech2Text.ListS2tNormalizationPipelines:input_type -> ondewo.s2t.ListS2tNormalizationPipelinesRequest
-	24,  // 116: ondewo.s2t.Speech2Text.TranscribeFile:output_type -> ondewo.s2t.TranscribeFileResponse
-	22,  // 117: ondewo.s2t.Speech2Text.TranscribeStream:output_type -> ondewo.s2t.TranscribeStreamResponse
-	33,  // 118: ondewo.s2t.Speech2Text.GetS2tPipeline:output_type -> ondewo.s2t.Speech2TextConfig
-	25,  // 119: ondewo.s2t.Speech2Text.CreateS2tPipeline:output_type -> ondewo.s2t.S2tPipelineId
-	89,  // 120: ondewo.s2t.Speech2Text.DeleteS2tPipeline:output_type -> google.protobuf.Empty
-	89,  // 121: ondewo.s2t.Speech2Text.UpdateS2tPipeline:output_type -> google.protobuf.Empty
-	27,  // 122: ondewo.s2t.Speech2Text.ListS2tPipelines:output_type -> ondewo.s2t.ListS2tPipelinesResponse
-	29,  // 123: ondewo.s2t.Speech2Text.ListS2tLanguages:output_type -> ondewo.s2t.ListS2tLanguagesResponse
-	31,  // 124: ondewo.s2t.Speech2Text.ListS2tDomains:output_type -> ondewo.s2t.ListS2tDomainsResponse
-	32,  // 125: ondewo.s2t.Speech2Text.GetServiceInfo:output_type -> ondewo.s2t.S2tGetServiceInfoResponse
-	79,  // 126: ondewo.s2t.Speech2Text.ListS2tLanguageModels:output_type -> ondewo.s2t.ListS2tLanguageModelsResponse
-	89,  // 127: ondewo.s2t.Speech2Text.CreateUserLanguageModel:output_type -> google.protobuf.Empty
-	89,  // 128: ondewo.s2t.Speech2Text.DeleteUserLanguageModel:output_type -> google.protobuf.Empty
-	89,  // 129: ondewo.s2t.Speech2Text.AddDataToUserLanguageModel:output_type -> google.protobuf.Empty
-	89,  // 130: ondewo.s2t.Speech2Text.TrainUserLanguageModel:output_type -> google.protobuf.Empty
-	85,  // 131: ondewo.s2t.Speech2Text.ListS2tNormalizationPipelines:output_type -> ondewo.s2t.ListS2tNormalizationPipelinesResponse
-	116, // [116:132] is the sub-list for method output_type
-	100, // [100:116] is the sub-list for method input_type
-	100, // [100:100] is the sub-list for extension type_name
-	100, // [100:100] is the sub-list for extension extendee
-	0,   // [0:100] is the sub-list for field type_name
+	18,  // 1: ondewo.s2t.TranscribeRequestConfig.post_processing:type_name -> ondewo.s2t.PostProcessingOptions
+	17,  // 2: ondewo.s2t.TranscribeRequestConfig.utterance_detection:type_name -> ondewo.s2t.UtteranceDetectionOptions
+	66,  // 3: ondewo.s2t.TranscribeRequestConfig.pyannote:type_name -> ondewo.s2t.Pyannote
+	16,  // 4: ondewo.s2t.TranscribeRequestConfig.return_options:type_name -> ondewo.s2t.TranscriptionReturnOptions
+	91,  // 5: ondewo.s2t.TranscribeRequestConfig.s2t_service_config:type_name -> google.protobuf.Struct
+	11,  // 6: ondewo.s2t.TranscribeRequestConfig.s2t_cloud_provider_config:type_name -> ondewo.s2t.S2tCloudProviderConfig
+	12,  // 7: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_amazon:type_name -> ondewo.s2t.S2tCloudProviderConfigAmazon
+	13,  // 8: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_deepgram:type_name -> ondewo.s2t.S2tCloudProviderConfigDeepgram
+	14,  // 9: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_google:type_name -> ondewo.s2t.S2tCloudProviderConfigGoogle
+	15,  // 10: ondewo.s2t.S2tCloudProviderConfig.s2t_cloud_provider_config_microsoft:type_name -> ondewo.s2t.S2tCloudProviderConfigMicrosoft
+	54,  // 11: ondewo.s2t.UtteranceDetectionOptions.turn_detection:type_name -> ondewo.s2t.TurnDetectionOptions
+	69,  // 12: ondewo.s2t.PostProcessingOptions.config:type_name -> ondewo.s2t.PostProcessing
+	21,  // 13: ondewo.s2t.Transcription.words:type_name -> ondewo.s2t.WordDetail
+	20,  // 14: ondewo.s2t.Transcription.alternatives:type_name -> ondewo.s2t.TranscriptionAlternative
+	21,  // 15: ondewo.s2t.TranscriptionAlternative.words:type_name -> ondewo.s2t.WordDetail
+	22,  // 16: ondewo.s2t.WordDetail.word_alternatives:type_name -> ondewo.s2t.WordAlternative
+	10,  // 17: ondewo.s2t.TranscribeStreamRequest.config:type_name -> ondewo.s2t.TranscribeRequestConfig
+	19,  // 18: ondewo.s2t.TranscribeStreamResponse.transcriptions:type_name -> ondewo.s2t.Transcription
+	25,  // 19: ondewo.s2t.TranscribeStreamResponse.turn_decision:type_name -> ondewo.s2t.TurnDecision
+	10,  // 20: ondewo.s2t.TranscribeStreamResponse.config:type_name -> ondewo.s2t.TranscribeRequestConfig
+	7,   // 21: ondewo.s2t.TurnDecision.outcome:type_name -> ondewo.s2t.TurnDecision.Outcome
+	8,   // 22: ondewo.s2t.TurnDecision.turn_detector:type_name -> ondewo.s2t.TurnDecision.TurnDetector
+	10,  // 23: ondewo.s2t.TranscribeFileRequest.config:type_name -> ondewo.s2t.TranscribeRequestConfig
+	19,  // 24: ondewo.s2t.TranscribeFileResponse.transcriptions:type_name -> ondewo.s2t.Transcription
+	36,  // 25: ondewo.s2t.ListS2tPipelinesResponse.pipeline_configs:type_name -> ondewo.s2t.Speech2TextConfig
+	37,  // 26: ondewo.s2t.Speech2TextConfig.description:type_name -> ondewo.s2t.S2tDescription
+	38,  // 27: ondewo.s2t.Speech2TextConfig.inference:type_name -> ondewo.s2t.S2tInference
+	52,  // 28: ondewo.s2t.Speech2TextConfig.streaming_server:type_name -> ondewo.s2t.StreamingServer
+	65,  // 29: ondewo.s2t.Speech2TextConfig.voice_activity_detection:type_name -> ondewo.s2t.VoiceActivityDetection
+	69,  // 30: ondewo.s2t.Speech2TextConfig.post_processing:type_name -> ondewo.s2t.PostProcessing
+	79,  // 31: ondewo.s2t.Speech2TextConfig.logging:type_name -> ondewo.s2t.Logging
+	39,  // 32: ondewo.s2t.S2tInference.acoustic_models:type_name -> ondewo.s2t.AcousticModels
+	51,  // 33: ondewo.s2t.S2tInference.language_models:type_name -> ondewo.s2t.LanguageModels
+	1,   // 34: ondewo.s2t.S2tInference.inference_backend:type_name -> ondewo.s2t.InferenceBackend
+	46,  // 35: ondewo.s2t.AcousticModels.wav2vec:type_name -> ondewo.s2t.Wav2Vec
+	47,  // 36: ondewo.s2t.AcousticModels.wav2vec_triton:type_name -> ondewo.s2t.Wav2VecTriton
+	44,  // 37: ondewo.s2t.AcousticModels.whisper:type_name -> ondewo.s2t.Whisper
+	45,  // 38: ondewo.s2t.AcousticModels.whisper_triton:type_name -> ondewo.s2t.WhisperTriton
+	40,  // 39: ondewo.s2t.AcousticModels.s2t_cloud_service_amazon:type_name -> ondewo.s2t.S2tCloudServiceAmazon
+	41,  // 40: ondewo.s2t.AcousticModels.s2t_cloud_service_deepgram:type_name -> ondewo.s2t.S2tCloudServiceDeepgram
+	42,  // 41: ondewo.s2t.AcousticModels.s2t_cloud_service_google:type_name -> ondewo.s2t.S2tCloudServiceGoogle
+	43,  // 42: ondewo.s2t.AcousticModels.s2t_cloud_service_microsoft:type_name -> ondewo.s2t.S2tCloudServiceMicrosoft
+	48,  // 43: ondewo.s2t.AcousticModels.parakeet:type_name -> ondewo.s2t.Parakeet
+	53,  // 44: ondewo.s2t.StreamingServer.streaming_speech_recognition:type_name -> ondewo.s2t.StreamingSpeechRecognition
+	54,  // 45: ondewo.s2t.StreamingSpeechRecognition.turn_detection:type_name -> ondewo.s2t.TurnDetectionOptions
+	64,  // 46: ondewo.s2t.TurnDetectionOptions.turn_detection_llm_openai_options:type_name -> ondewo.s2t.OpenaiLlmOptions
+	60,  // 47: ondewo.s2t.TurnDetectionOptions.turn_detection_conversation_context:type_name -> ondewo.s2t.TurnDetectionConversationContext
+	55,  // 48: ondewo.s2t.TurnDetectionOptions.turn_detection_chat_llm_options:type_name -> ondewo.s2t.TurnDetectionChatLlmOptions
+	56,  // 49: ondewo.s2t.TurnDetectionOptions.turn_detection_end_of_utterance_llm_options:type_name -> ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions
+	57,  // 50: ondewo.s2t.TurnDetectionOptions.turn_detection_ondewo_de_options:type_name -> ondewo.s2t.TurnDetectionOndewoDeOptions
+	58,  // 51: ondewo.s2t.TurnDetectionOptions.turn_detection_ondewo_de_fusion_options:type_name -> ondewo.s2t.TurnDetectionOndewoDeFusionOptions
+	59,  // 52: ondewo.s2t.TurnDetectionOptions.turn_detection_pipecat_smart_turn_options:type_name -> ondewo.s2t.TurnDetectionPipecatSmartTurnOptions
+	64,  // 53: ondewo.s2t.TurnDetectionChatLlmOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
+	64,  // 54: ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
+	62,  // 55: ondewo.s2t.TurnDetectionEndOfUtteranceLlmOptions.turn_detection_hold_bands:type_name -> ondewo.s2t.TurnDetectionHoldBands
+	64,  // 56: ondewo.s2t.TurnDetectionOndewoDeOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
+	64,  // 57: ondewo.s2t.TurnDetectionOndewoDeFusionOptions.openai_llm_options:type_name -> ondewo.s2t.OpenaiLlmOptions
+	61,  // 58: ondewo.s2t.TurnDetectionConversationContext.turn_detection_context_turns:type_name -> ondewo.s2t.TurnDetectionContextTurn
+	9,   // 59: ondewo.s2t.TurnDetectionContextTurn.role:type_name -> ondewo.s2t.TurnDetectionContextTurn.Role
+	63,  // 60: ondewo.s2t.TurnDetectionHoldBands.turn_detection_hold_bands:type_name -> ondewo.s2t.TurnDetectionHoldBand
+	89,  // 61: ondewo.s2t.OpenaiLlmOptions.default_headers:type_name -> ondewo.s2t.OpenaiLlmOptions.DefaultHeadersEntry
+	91,  // 62: ondewo.s2t.OpenaiLlmOptions.default_query:type_name -> google.protobuf.Struct
+	90,  // 63: ondewo.s2t.OpenaiLlmOptions.logit_bias:type_name -> ondewo.s2t.OpenaiLlmOptions.LogitBiasEntry
+	91,  // 64: ondewo.s2t.OpenaiLlmOptions.metadata:type_name -> google.protobuf.Struct
+	4,   // 65: ondewo.s2t.OpenaiLlmOptions.reasoning_effort:type_name -> ondewo.s2t.ReasoningEffort
+	2,   // 66: ondewo.s2t.OpenaiLlmOptions.service_tier:type_name -> ondewo.s2t.ServiceTier
+	3,   // 67: ondewo.s2t.OpenaiLlmOptions.verbosity:type_name -> ondewo.s2t.Verbosity
+	91,  // 68: ondewo.s2t.OpenaiLlmOptions.extra_headers:type_name -> google.protobuf.Struct
+	91,  // 69: ondewo.s2t.OpenaiLlmOptions.extra_query:type_name -> google.protobuf.Struct
+	91,  // 70: ondewo.s2t.OpenaiLlmOptions.extra_body:type_name -> google.protobuf.Struct
+	66,  // 71: ondewo.s2t.VoiceActivityDetection.pyannote:type_name -> ondewo.s2t.Pyannote
+	67,  // 72: ondewo.s2t.VoiceActivityDetection.silero:type_name -> ondewo.s2t.Silero
+	68,  // 73: ondewo.s2t.VoiceActivityDetection.wespeaker_tsd:type_name -> ondewo.s2t.WespeakerTsd
+	5,   // 74: ondewo.s2t.VoiceActivityDetection.vad_method:type_name -> ondewo.s2t.VadMethod
+	6,   // 75: ondewo.s2t.VoiceActivityDetection.tsd_method:type_name -> ondewo.s2t.TsdMethod
+	70,  // 76: ondewo.s2t.PostProcessing.post_processors:type_name -> ondewo.s2t.PostProcessors
+	71,  // 77: ondewo.s2t.PostProcessors.sym_spell:type_name -> ondewo.s2t.SymSpell
+	72,  // 78: ondewo.s2t.PostProcessors.normalization:type_name -> ondewo.s2t.S2tNormalization
+	73,  // 79: ondewo.s2t.PostProcessors.llm_post_processing:type_name -> ondewo.s2t.S2tLlmPostProcessing
+	64,  // 80: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_openai_options:type_name -> ondewo.s2t.OpenaiLlmOptions
+	78,  // 81: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_casing_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 82: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_punctuation_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 83: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_spelling_correction_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 84: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_semantic_correction_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	74,  // 85: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_translation_options:type_name -> ondewo.s2t.S2tLlmPostProcessingTranslationOptions
+	75,  // 86: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_inverse_normalization_options:type_name -> ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions
+	76,  // 87: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_normalization_options:type_name -> ondewo.s2t.S2tLlmPostProcessingNormalizationOptions
+	77,  // 88: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_summarization_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSummarizationOptions
+	78,  // 89: ondewo.s2t.S2tLlmPostProcessing.s2t_llm_post_processing_user_prompt_options:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 90: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.email:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 91: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.phone_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 92: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.date_and_time:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 93: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.credit_card_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 94: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.social_security_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 95: ondewo.s2t.S2tLlmPostProcessingInverseNormalizationOptions.time_zone:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 96: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.email:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 97: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.phone_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 98: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.date_and_time:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 99: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.credit_card_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 100: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.social_security_number:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	78,  // 101: ondewo.s2t.S2tLlmPostProcessingNormalizationOptions.time_zone:type_name -> ondewo.s2t.S2tLlmPostProcessingSubTaskOptions
+	81,  // 102: ondewo.s2t.ListS2tLanguageModelsResponse.lm_pipeline_ids:type_name -> ondewo.s2t.LanguageModelPipelineId
+	26,  // 103: ondewo.s2t.Speech2Text.TranscribeFile:input_type -> ondewo.s2t.TranscribeFileRequest
+	23,  // 104: ondewo.s2t.Speech2Text.TranscribeStream:input_type -> ondewo.s2t.TranscribeStreamRequest
+	28,  // 105: ondewo.s2t.Speech2Text.GetS2tPipeline:input_type -> ondewo.s2t.S2tPipelineId
+	36,  // 106: ondewo.s2t.Speech2Text.CreateS2tPipeline:input_type -> ondewo.s2t.Speech2TextConfig
+	28,  // 107: ondewo.s2t.Speech2Text.DeleteS2tPipeline:input_type -> ondewo.s2t.S2tPipelineId
+	36,  // 108: ondewo.s2t.Speech2Text.UpdateS2tPipeline:input_type -> ondewo.s2t.Speech2TextConfig
+	29,  // 109: ondewo.s2t.Speech2Text.ListS2tPipelines:input_type -> ondewo.s2t.ListS2tPipelinesRequest
+	31,  // 110: ondewo.s2t.Speech2Text.ListS2tLanguages:input_type -> ondewo.s2t.ListS2tLanguagesRequest
+	33,  // 111: ondewo.s2t.Speech2Text.ListS2tDomains:input_type -> ondewo.s2t.ListS2tDomainsRequest
+	92,  // 112: ondewo.s2t.Speech2Text.GetServiceInfo:input_type -> google.protobuf.Empty
+	80,  // 113: ondewo.s2t.Speech2Text.ListS2tLanguageModels:input_type -> ondewo.s2t.ListS2tLanguageModelsRequest
+	83,  // 114: ondewo.s2t.Speech2Text.CreateUserLanguageModel:input_type -> ondewo.s2t.CreateUserLanguageModelRequest
+	84,  // 115: ondewo.s2t.Speech2Text.DeleteUserLanguageModel:input_type -> ondewo.s2t.DeleteUserLanguageModelRequest
+	85,  // 116: ondewo.s2t.Speech2Text.AddDataToUserLanguageModel:input_type -> ondewo.s2t.AddDataToUserLanguageModelRequest
+	86,  // 117: ondewo.s2t.Speech2Text.TrainUserLanguageModel:input_type -> ondewo.s2t.TrainUserLanguageModelRequest
+	87,  // 118: ondewo.s2t.Speech2Text.ListS2tNormalizationPipelines:input_type -> ondewo.s2t.ListS2tNormalizationPipelinesRequest
+	27,  // 119: ondewo.s2t.Speech2Text.TranscribeFile:output_type -> ondewo.s2t.TranscribeFileResponse
+	24,  // 120: ondewo.s2t.Speech2Text.TranscribeStream:output_type -> ondewo.s2t.TranscribeStreamResponse
+	36,  // 121: ondewo.s2t.Speech2Text.GetS2tPipeline:output_type -> ondewo.s2t.Speech2TextConfig
+	28,  // 122: ondewo.s2t.Speech2Text.CreateS2tPipeline:output_type -> ondewo.s2t.S2tPipelineId
+	92,  // 123: ondewo.s2t.Speech2Text.DeleteS2tPipeline:output_type -> google.protobuf.Empty
+	92,  // 124: ondewo.s2t.Speech2Text.UpdateS2tPipeline:output_type -> google.protobuf.Empty
+	30,  // 125: ondewo.s2t.Speech2Text.ListS2tPipelines:output_type -> ondewo.s2t.ListS2tPipelinesResponse
+	32,  // 126: ondewo.s2t.Speech2Text.ListS2tLanguages:output_type -> ondewo.s2t.ListS2tLanguagesResponse
+	34,  // 127: ondewo.s2t.Speech2Text.ListS2tDomains:output_type -> ondewo.s2t.ListS2tDomainsResponse
+	35,  // 128: ondewo.s2t.Speech2Text.GetServiceInfo:output_type -> ondewo.s2t.S2tGetServiceInfoResponse
+	82,  // 129: ondewo.s2t.Speech2Text.ListS2tLanguageModels:output_type -> ondewo.s2t.ListS2tLanguageModelsResponse
+	92,  // 130: ondewo.s2t.Speech2Text.CreateUserLanguageModel:output_type -> google.protobuf.Empty
+	92,  // 131: ondewo.s2t.Speech2Text.DeleteUserLanguageModel:output_type -> google.protobuf.Empty
+	92,  // 132: ondewo.s2t.Speech2Text.AddDataToUserLanguageModel:output_type -> google.protobuf.Empty
+	92,  // 133: ondewo.s2t.Speech2Text.TrainUserLanguageModel:output_type -> google.protobuf.Empty
+	88,  // 134: ondewo.s2t.Speech2Text.ListS2tNormalizationPipelines:output_type -> ondewo.s2t.ListS2tNormalizationPipelinesResponse
+	119, // [119:135] is the sub-list for method output_type
+	103, // [103:119] is the sub-list for method input_type
+	103, // [103:103] is the sub-list for extension type_name
+	103, // [103:103] is the sub-list for extension extendee
+	0,   // [0:103] is the sub-list for field type_name
 }
 
 func init() { file_ondewo_s2t_speech_to_text_proto_init() }
@@ -8015,35 +8311,36 @@ func file_ondewo_s2t_speech_to_text_proto_init() {
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[14].OneofWrappers = []any{
 		(*TranscribeStreamResponse_Config)(nil),
 	}
-	file_ondewo_s2t_speech_to_text_proto_msgTypes[42].OneofWrappers = []any{}
-	file_ondewo_s2t_speech_to_text_proto_msgTypes[43].OneofWrappers = []any{
+	file_ondewo_s2t_speech_to_text_proto_msgTypes[15].OneofWrappers = []any{}
+	file_ondewo_s2t_speech_to_text_proto_msgTypes[43].OneofWrappers = []any{}
+	file_ondewo_s2t_speech_to_text_proto_msgTypes[44].OneofWrappers = []any{
 		(*TurnDetectionOptions_TurnDetectionChatLlmOptions)(nil),
 		(*TurnDetectionOptions_TurnDetectionEndOfUtteranceLlmOptions)(nil),
 		(*TurnDetectionOptions_TurnDetectionOndewoDeOptions)(nil),
 		(*TurnDetectionOptions_TurnDetectionOndewoDeFusionOptions)(nil),
 		(*TurnDetectionOptions_TurnDetectionPipecatSmartTurnOptions)(nil),
 	}
-	file_ondewo_s2t_speech_to_text_proto_msgTypes[44].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[45].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[46].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[47].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[48].OneofWrappers = []any{}
-	file_ondewo_s2t_speech_to_text_proto_msgTypes[53].OneofWrappers = []any{}
-	file_ondewo_s2t_speech_to_text_proto_msgTypes[56].OneofWrappers = []any{}
+	file_ondewo_s2t_speech_to_text_proto_msgTypes[49].OneofWrappers = []any{}
+	file_ondewo_s2t_speech_to_text_proto_msgTypes[54].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[57].OneofWrappers = []any{}
-	file_ondewo_s2t_speech_to_text_proto_msgTypes[62].OneofWrappers = []any{}
+	file_ondewo_s2t_speech_to_text_proto_msgTypes[58].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[63].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[64].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[65].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[66].OneofWrappers = []any{}
 	file_ondewo_s2t_speech_to_text_proto_msgTypes[67].OneofWrappers = []any{}
+	file_ondewo_s2t_speech_to_text_proto_msgTypes[68].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_ondewo_s2t_speech_to_text_proto_rawDesc), len(file_ondewo_s2t_speech_to_text_proto_rawDesc)),
-			NumEnums:      8,
-			NumMessages:   80,
+			NumEnums:      10,
+			NumMessages:   81,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
